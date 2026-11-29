@@ -1,6 +1,6 @@
 genes_database = {
     'A1A0': {
-        'name': 'Обычный срок жизни',
+        'name': 'Средний срок жизни',
         'noncom': [],
         'property': 'age',
         'value': 100,
@@ -21,7 +21,7 @@ genes_database = {
         'dominant': 6,
     },
     'A2A0': {
-        'name': 'Обычный интеллект',
+        'name': 'Средний интеллект',
         'noncom': [],
         'property': 'intellect',
         'value': 10,

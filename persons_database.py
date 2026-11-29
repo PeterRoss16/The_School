@@ -58,7 +58,7 @@ persons_database = {
         'concubines': [],
         'home_planet': 'Иден',
         'genes': ['A1A0+', 'A2A0+', 'B1A0+', 'C1A1+', 'C2A2+', 'C3A1', 'D1A4', 'D2A0', 'D3A3', 'D4A0', 'D5A1',],  # + - ген известен Школе
-        'genes2': ['A1A0+', 'A2A1+', 'B1A2+', 'C1A0+', 'C2A1+', 'C3A3', 'D1A4', 'D2A2', 'D3A2', 'D4A0', 'D5A1',],  # + - ген известен Школе
+        'genes2': ['A1A0+', 'A2A1+', 'B1A2+', 'C1A0+', 'C2A1+', 'C3A3', 'D1A4', 'D2A2', 'D3A2', 'D4A0', 'D5A0',],  # + - ген известен Школе
         'implants': [],
         'knowledge_0': {
             'Этикет высшего общества': 100,
@@ -93,7 +93,7 @@ persons_database = {
         'children': [],
         'concubines': [3, 4,],
         'home_planet': 'Саламанка',
-        'genes': ['A1A0', 'A2A1', 'B1A1', 'C1A2', 'C2A1', 'C3A2', 'D1A0', 'D2A1', 'D3A0', 'D4A4', 'D5A0',],  # + - ген известен Школе
+        'genes': ['A1A0', 'A2A1', 'B1A1', 'C1A2', 'C2A1', 'C3A2', 'D1A0', 'D2A1', 'D3A0', 'D4A4', 'D5A2',],  # + - ген известен Школе
         'genes2': ['A1A1', 'A2A1', 'B1A1', 'C1A2', 'C2A0', 'C3A2', 'D1A5', 'D2A1', 'D3A2', 'D4A2', 'D5A1', ],  # + - ген известен Школе
         'implants': [],
         'knowledge_0': {

@@ -419,7 +419,7 @@ def person_ava(person_list, persons_database, images):
     elif fat_gene == 'D5A2':
         prompt += 'tk'
     folder = 'body_' + str(subject['caste'])
-    if prompt == 'bofenono' or prompt == 'bofenotk' or prompt == 'bofenotn' or prompt == 'bofegino' or prompt == 'bofemino' or prompt == 'bofeshno' or prompt == 'bofetano' or prompt == 'bofetatk':
+    if prompt == 'bofenono' or prompt == 'bofenotk' or prompt == 'bofenotn' or prompt == 'bofegino' or prompt == 'bofegitn' or prompt == 'bofemino' or prompt == 'bofemitk' or prompt == 'bofemitn' or prompt == 'bofeshno' or prompt == 'bofeshtn' or prompt == 'bofeshtk' or prompt == 'bofetano' or prompt == 'bofetatk' or prompt == 'bofetatn':
         face_gene = ''
         for g1 in subject['genes']:
             if g1[:3] == 'D4A':
