@@ -434,6 +434,8 @@ def person_ava(person_list, persons_database, images):
             prompt += 're'
     file = pygame.image.load("images/avatars/" + folder + '/' + prompt + ".png").convert_alpha()
     ava.blit(file, (0, 0))
+
+    # Груди
     if subject['gender'] == 1:
         prompt_2 = 'br'
         if phenotype['tit_gene'][1] == 'D6A0':
@@ -468,6 +470,8 @@ def person_ava(person_list, persons_database, images):
             elif phenotype['skin_gene'][1] == 'D4A5':
                 overlap.fill('#E39780')
             ava.blit(overlap, (99 + 42, head_height + breast_height + 35))
+
+    body_prompt = prompt
 
     # Лицо
     prompt = 'fa'
@@ -542,6 +546,12 @@ def person_ava(person_list, persons_database, images):
             prompt += '1'
             file = pygame.image.load("images/avatars/hair/" + prompt + ".png").convert_alpha()
         ava.blit(file, (101, head_height))
+
+    if body_prompt[:8] == 'bofenono':
+        file = pygame.image.load("images/avatars/body_0/" + body_prompt[:8] + "_.png").convert_alpha()
+        ava.blit(file, (0, 0))
+        file = pygame.image.load("images/avatars/body_0/" + body_prompt[:8] + "_2.png").convert_alpha()
+        ava.blit(file, (99, head_height + breast_height))
 
     return ava
 
