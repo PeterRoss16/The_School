@@ -359,16 +359,47 @@ def person_ava(person_list, persons_database, images):
         prompt += 'no'
     elif height_gene == 'D2A1':
         prompt += 'mi'
-        height = 245
+        height = 230
     elif height_gene == 'D2A2':
         prompt += 'sh'
-        height = 140
+        height = 150
     elif height_gene == 'D2A3':
         prompt += 'ta'
         height = 60
     elif height_gene == 'D2A4':
         prompt += 'gi'
         height = 30
+
+    # Волосы фоном
+    prompt_ = 'hb'
+    if subject['gender'] == 1:
+        prompt_ += 'fe'
+        hair_gene = ''
+        for g1 in subject['genes']:
+            if g1[:3] == 'D1A':
+                hair_gene = g1[:4]
+                break
+        for g2 in subject['genes2']:
+            if g2[:3] == 'D1A':
+                if genes_database[g2[:4]]['dominant'] > genes_database[hair_gene]['dominant']:
+                    hair_gene = g2[:4]
+                    break
+        if hair_gene == 'D1A5':
+            prompt_ = ''
+        elif hair_gene == 'D1A0':
+            prompt_ += 'wh'
+        elif hair_gene == 'D1A1':
+            prompt_ += 'ye'
+        elif hair_gene == 'D1A2':
+            prompt_ += 'bl'
+        elif hair_gene == 'D1A3':
+            prompt_ += 'br'
+        elif hair_gene == 'D1A4':
+            prompt_ += 're'
+        if prompt_ != '':
+            prompt_ += '1'
+            file = pygame.image.load("images/avatars/hair/" + prompt_ + ".png").convert_alpha()
+            ava.blit(file, (101, height))
 
     # Фигура
     fat_gene = ''
@@ -388,6 +419,29 @@ def person_ava(person_list, persons_database, images):
     elif fat_gene == 'D5A2':
         prompt += 'tk'
     folder = 'body_' + str(subject['caste'])
+    if prompt == 'bofenono' or prompt == 'bofenotk' or prompt == 'bofenotn' or prompt == 'bofegino' or prompt == 'bofemino' or prompt == 'bofeshno' or prompt == 'bofetano' or prompt == 'bofetatk':
+        face_gene = ''
+        for g1 in subject['genes']:
+            if g1[:3] == 'D4A':
+                face_gene = g1[:4]
+                break
+        for g2 in subject['genes2']:
+            if g2[:3] == 'D4A':
+                if genes_database[g2[:4]]['dominant'] > genes_database[face_gene]['dominant']:
+                    face_gene = g2[:4]
+                    break
+        if face_gene == 'D4A0':
+            prompt += 'wh'
+        elif face_gene == 'D4A1':
+            prompt += 'ye'
+        elif face_gene == 'D4A2':
+            prompt += 'br'
+        elif face_gene == 'D4A3':
+            prompt += 'bl'
+        elif face_gene == 'D4A4':
+            prompt += 'gr'
+        elif face_gene == 'D4A5':
+            prompt += 're'
     file = pygame.image.load("images/avatars/" + folder + '/' + prompt + ".png").convert_alpha()
     ava.blit(file, (0, 0))
 
@@ -421,14 +475,18 @@ def person_ava(person_list, persons_database, images):
         prompt += 're'
     prompt += 'me'
     prompt += '1'
-    file = pygame.image.load("images/avatars/" + prompt + ".png").convert_alpha()
+    if subject['gender'] == 1:
+        file = pygame.image.load("images/avatars/face/" + prompt + ".png").convert_alpha()
+    else:
+        file = pygame.image.load("images/avatars/" + prompt + ".png").convert_alpha()
     ava.blit(file, (101, height))
 
     # Волосы
-    prompt = 'ha'
     if subject['gender'] == 1:
+        prompt = 'hf'
         prompt += 'fe'
     else:
+        prompt = 'ha'
         prompt += 'ma'
     hair_gene = ''
     for g1 in subject['genes']:
@@ -453,9 +511,13 @@ def person_ava(person_list, persons_database, images):
     elif hair_gene == 'D1A4':
         prompt += 're'
     if prompt != '':
-        prompt += 'st'
-        prompt += '1'
-        file = pygame.image.load("images/avatars/" + prompt + ".png").convert_alpha()
+        if subject['gender'] == 0:
+            prompt += 'st'
+            prompt += '1'
+            file = pygame.image.load("images/avatars/" + prompt + ".png").convert_alpha()
+        else:
+            prompt += '1'
+            file = pygame.image.load("images/avatars/hair/" + prompt + ".png").convert_alpha()
         ava.blit(file, (101, height))
 
     return ava

@@ -189,7 +189,7 @@ genes_database = {
         'dominant': 5,
     },
     'D2A0': {
-        'name': 'Нормальный рост',
+        'name': 'Средний рост',
         'noncom': [],
         'property': 'type',
         'value': 'l1',
@@ -301,7 +301,7 @@ genes_database = {
         'dominant': 2,
     },
     'D5A0': {
-        'name': 'Нормальная комплекция',
+        'name': 'Средняя комплекция',
         'noncom': [],
         'property': 'type',
         'value': 'h4',
