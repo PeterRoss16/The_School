@@ -1,10 +1,12 @@
+import os
+import pickle
 import random
 import sys
 import pygame
 from pygame.locals import MOUSEWHEEL
 
 
-def controls():
+def controls(persons_database, error_text, error_counter, ava):
     pressed = pygame.key.get_pressed()
     control_click = pygame.mouse.get_pressed()[0]
     mouse_wheel = 0
@@ -18,7 +20,37 @@ def controls():
             sys.exit()
         elif event.type == MOUSEWHEEL:
             mouse_wheel = event.y
-    return control_click, mouse_wheel
+        elif pressed[pygame.K_F5]:
+            save_game_state(persons_database, 'savegame/quicksave.sav')
+            error_text = 'Игра сохранена'
+            error_counter = 240
+        elif pressed[pygame.K_F8]:
+            if os.path.isfile('savegame/quicksave.sav'):
+                del persons_database
+                persons_database = load_game_state('savegame/quicksave.sav')
+                error_text = 'Игра загружена'
+                error_counter = 240
+                ava = ''
+    return control_click, mouse_wheel, persons_database, error_text, error_counter, ava
+
+
+def save_game_state(persons_database, file_name):
+    game_save = [persons_database,]
+    try:
+        with open(file_name, 'wb') as file:
+            pickle.dump(game_save, file)
+    except IOError:
+        print("Error: Unable to save game state.")
+
+
+def load_game_state(file_name):
+    try:
+        with open(file_name, 'rb') as file:
+            game_save = pickle.load(file)
+            persons_database = game_save[0]
+            return persons_database
+    except (IOError, pickle.UnpicklingError):
+        print("Error: Unable to load game state.")
 
 
 def text_plate(surface, images, x, y, width, height, color='#E0CFB1', color_line='#9B764D', alpha=150, noise=0):

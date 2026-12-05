@@ -2,6 +2,7 @@ import random
 
 import pygame
 
+from classes import Person
 from genes_database import genes_database
 from knowledge_database import knowledge_database, knowledge_caste_allowance
 from names_database import male_names_database, female_names_database, surnames_database, nobles_database
@@ -10,54 +11,41 @@ from planet_database import planet_database
 
 def person_generator(persons_database, planet, caste=2, age=0, parent1='', parent2='', educated=0):
     new_person_index = max(list(persons_database)) + 1
-    persons_database[new_person_index] = {}
-    persons_database[new_person_index]['relations'] = {}
-    persons_database[new_person_index]['spouses'] = []
-    persons_database[new_person_index]['parents'] = []
-    persons_database[new_person_index]['children'] = []
-    persons_database[new_person_index]['concubines'] = []
-    persons_database[new_person_index]['genes'] = []
-    persons_database[new_person_index]['genes2'] = []
-    persons_database[new_person_index]['implants'] = []
-    persons_database[new_person_index]['properties'] = {}
-    persons_database[new_person_index]['knowledge_0'] = {}
-    persons_database[new_person_index]['knowledge_1'] = []
-    persons_database[new_person_index]['knowledge_2'] = []
-    persons_database[new_person_index]['knowledge_3'] = []
-    persons_database[new_person_index]['gender'] = random.randint(0, 1)
-    persons_database[new_person_index]['home_planet'] = planet
-    persons_database[new_person_index]['properties']['hairstyle'] = str(random.randint(1,2))
-    if persons_database[new_person_index]['gender'] == 0:
-        persons_database[new_person_index]['name'] = male_names_database[planet][random.randint(0, len(male_names_database[planet]) - 1)]
+    persons_database[new_person_index] = Person()
+    persons_database[new_person_index].gender = random.randint(0, 1)
+    persons_database[new_person_index].home_planet = planet
+    persons_database[new_person_index].properties['hairstyle'] = str(random.randint(1,2))
+    if persons_database[new_person_index].gender == 0:
+        persons_database[new_person_index].name = male_names_database[planet][random.randint(0, len(male_names_database[planet]) - 1)]
     else:
-        persons_database[new_person_index]['name'] = female_names_database[planet][random.randint(0, len(female_names_database[planet]) - 1)]
-    persons_database[new_person_index]['call'] = ''
+        persons_database[new_person_index].name = female_names_database[planet][random.randint(0, len(female_names_database[planet]) - 1)]
+    persons_database[new_person_index].call = ''
     if parent1 != '':
-        if persons_database[new_person_index]['name'] == persons_database[parent1]['name']:
-            persons_database[new_person_index]['call'] = 'II'
-            if persons_database[parent1]['call'] == 'II':
-                persons_database[new_person_index]['call'] = 'III'
-            elif persons_database[parent1]['call'] == 'III':
-                persons_database[new_person_index]['call'] = 'IV'
-            elif persons_database[parent1]['call'] == 'IV':
-                persons_database[new_person_index]['call'] = 'V'
-        elif persons_database[new_person_index]['name'] == persons_database[parent2]['name']:
-            persons_database[new_person_index]['call'] = 'II'
-            if persons_database[parent2]['call'] == 'II':
-                persons_database[new_person_index]['call'] = 'III'
-            elif persons_database[parent2]['call'] == 'III':
-                persons_database[new_person_index]['call'] = 'IV'
-            elif persons_database[parent2]['call'] == 'IV':
-                persons_database[new_person_index]['call'] = 'V'
-        persons_database[new_person_index]['parents'].append(parent1)
-        persons_database[new_person_index]['parents'].append(parent2)
-        persons_database[parent1]['children'].append(new_person_index)
-        persons_database[parent2]['children'].append(new_person_index)
-        persons_database[new_person_index]['surname'] = persons_database[parent1]['surname']
-        persons_database[new_person_index]['house'] = persons_database[parent1]['house']
-        if persons_database[parent1]['title'] < 5 or persons_database[parent2]['title'] < 5:
-            persons_database[new_person_index]['title'] = 4
-        persons_database[new_person_index]['caste'] = min(persons_database[parent1]['caste'], persons_database[parent2]['caste'])
+        if persons_database[new_person_index].name == persons_database[parent1].name:
+            persons_database[new_person_index].call = 'II'
+            if persons_database[parent1].call == 'II':
+                persons_database[new_person_index].call = 'III'
+            elif persons_database[parent1].call == 'III':
+                persons_database[new_person_index].call = 'IV'
+            elif persons_database[parent1].call == 'IV':
+                persons_database[new_person_index].call = 'V'
+        elif persons_database[new_person_index].name == persons_database[parent2].name:
+            persons_database[new_person_index].call = 'II'
+            if persons_database[parent2].call == 'II':
+                persons_database[new_person_index].call = 'III'
+            elif persons_database[parent2].call == 'III':
+                persons_database[new_person_index].call = 'IV'
+            elif persons_database[parent2].call == 'IV':
+                persons_database[new_person_index].call = 'V'
+        persons_database[new_person_index].parents.append(parent1)
+        persons_database[new_person_index].parents.append(parent2)
+        persons_database[parent1].children.append(new_person_index)
+        persons_database[parent2].children.append(new_person_index)
+        persons_database[new_person_index].surname = persons_database[parent1].surname
+        persons_database[new_person_index].house = persons_database[parent1].house
+        if persons_database[parent1].title < 5 or persons_database[parent2].title < 5:
+            persons_database[new_person_index].title = 4
+        persons_database[new_person_index].caste = min(persons_database[parent1].caste, persons_database[parent2].caste)
 
         # Генетика
         marker = ''
@@ -67,43 +55,43 @@ def person_generator(persons_database, planet, caste=2, age=0, parent1='', paren
                 g1 = ''
                 g2 = ''
                 # Родитель 1
-                for g in persons_database[parent1]['genes']:
+                for g in persons_database[parent1].genes:
                     if g[:3] == marker:
                         g1 = g[:4]
-                for g in persons_database[parent1]['genes2']:
+                for g in persons_database[parent1].genes2:
                     if g[:3] == marker:
                         g2 = g[:4]
                 chance = random.randint(0,1)
                 if chance == 1:
-                    persons_database[new_person_index]['genes'].append(g1)
+                    persons_database[new_person_index].genes.append(g1)
                 else:
-                    persons_database[new_person_index]['genes'].append(g2)
+                    persons_database[new_person_index].genes.append(g2)
                 # Родитель 2
-                for g in persons_database[parent2]['genes']:
+                for g in persons_database[parent2].genes:
                     if g[:3] == marker:
                         g1 = g[:4]
-                for g in persons_database[parent2]['genes2']:
+                for g in persons_database[parent2].genes2:
                     if g[:3] == marker:
                         g2 = g[:4]
                 chance = random.randint(0,1)
                 if chance == 1:
-                    persons_database[new_person_index]['genes2'].append(g1)
+                    persons_database[new_person_index].genes2.append(g1)
                 else:
-                    persons_database[new_person_index]['genes2'].append(g2)
+                    persons_database[new_person_index].genes2.append(g2)
         # persons_database = random_mutations(persons_database, new_person_index, planet, 1, 3)
 
     else:
         if caste == 0:
-            persons_database[new_person_index]['title'] = 4
-            persons_database[new_person_index]['surname'] = nobles_database[planet][random.randint(0, len(nobles_database[planet]) - 1)]
+            persons_database[new_person_index].title = 4
+            persons_database[new_person_index].surname = nobles_database[planet][random.randint(0, len(nobles_database[planet]) - 1)]
         elif caste != 4:
-            persons_database[new_person_index]['surname'] = surnames_database[planet][random.randint(0, len(surnames_database[planet]) - 1)]
-            persons_database[new_person_index]['title'] = 5
+            persons_database[new_person_index].surname = surnames_database[planet][random.randint(0, len(surnames_database[planet]) - 1)]
+            persons_database[new_person_index].title = 5
         else:
-            persons_database[new_person_index]['surname'] = ''
-            persons_database[new_person_index]['title'] = 5
-        persons_database[new_person_index]['house'] = ''
-        persons_database[new_person_index]['caste'] = caste
+            persons_database[new_person_index].surname = ''
+            persons_database[new_person_index].title = 5
+        persons_database[new_person_index].house = ''
+        persons_database[new_person_index].caste = caste
 
         # Генетика
         gene_pool = []
@@ -111,7 +99,6 @@ def person_generator(persons_database, planet, caste=2, age=0, parent1='', paren
         for ch in genes_database:
             if ch[-1:] == '0':
                 marker = ch[:-1]
-
                 for g in genes_database:
                     if g[:3] == marker:
                         for d in range(1, genes_database[g]['dominant'] + 1):
@@ -119,81 +106,81 @@ def person_generator(persons_database, planet, caste=2, age=0, parent1='', paren
                 chance = random.randint(0,len(gene_pool) - 1)
                 request = gene_pool[chance]
                 if request not in planet_database[planet]['unfav_genes']:
-                    persons_database[new_person_index]['genes'].append(request)
+                    persons_database[new_person_index].genes.append(request)
                 else:
                     check = False
                     for f in planet_database[planet]['fav_genes']:
                         if f[:3] == marker:
-                            persons_database[new_person_index]['genes'].append(f)
+                            persons_database[new_person_index].genes.append(f)
                             check = True
                             break
                     if not check:
                         chance = random.randint(0, len(gene_pool) - 1)
                         request = gene_pool[chance]
-                        persons_database[new_person_index]['genes'].append(request)
+                        persons_database[new_person_index].genes.append(request)
 
                 # ДНК2
                 chance = random.randint(0, len(gene_pool) - 1)
                 request = gene_pool[chance]
                 if request not in planet_database[planet]['unfav_genes']:
-                    persons_database[new_person_index]['genes2'].append(request)
+                    persons_database[new_person_index].genes2.append(request)
                 else:
                     check = False
                     for f in planet_database[planet]['fav_genes']:
                         if f[:3] == marker:
-                            persons_database[new_person_index]['genes2'].append(f)
+                            persons_database[new_person_index].genes2.append(f)
                             check = True
                             break
                     if not check:
                         chance = random.randint(0, len(gene_pool) - 1)
                         request = gene_pool[chance]
-                        persons_database[new_person_index]['genes2'].append(request)
+                        persons_database[new_person_index].genes2.append(request)
 
                 marker = ''
                 gene_pool = []
-        if persons_database[new_person_index]['caste'] != 3 or random.randint(0, 30) == 5:
-            persons_database[new_person_index]['knowledge_0']['Универсальный язык'] = random.randint(85, 120)
-        if persons_database[new_person_index]['caste'] <= 1 or random.randint(0, 15) == 5:
-            persons_database[new_person_index]['knowledge_0']['Этикет высшего общества'] = random.randint(65, 120)
-        if persons_database[new_person_index]['home_planet'] == 'Иден' or random.randint(0, 10) == 5:
-            persons_database[new_person_index]['knowledge_0']['Язык и культура Идена'] = random.randint(85, 120)
-        if persons_database[new_person_index]['home_planet'] == 'Саламанка' or random.randint(0, 10) == 5:
-            persons_database[new_person_index]['knowledge_0']['Язык и культура Саламанки'] = random.randint(85, 120)
+        if persons_database[new_person_index].caste != 3 or random.randint(0, 30) == 5:
+            persons_database[new_person_index].knowledge_0['Универсальный язык'] = random.randint(85, 120)
+        if persons_database[new_person_index].caste <= 1 or random.randint(0, 15) == 5:
+            persons_database[new_person_index].knowledge_0['Этикет высшего общества'] = random.randint(65, 120)
+        if persons_database[new_person_index].home_planet == 'Иден' or random.randint(0, 10) == 5:
+            persons_database[new_person_index].knowledge_0['Язык и культура Идена'] = random.randint(85, 120)
+        if persons_database[new_person_index].home_planet == 'Саламанка' or random.randint(0, 10) == 5:
+            persons_database[new_person_index].knowledge_0['Язык и культура Саламанки'] = random.randint(85, 120)
         if age >= 12:
-            if persons_database[new_person_index]['caste'] != 3 or random.randint(0, 20) == 5:
-                persons_database[new_person_index]['knowledge_0']['Общее образование'] = random.randint(min(age * 2, 100), 120)
+            if persons_database[new_person_index].caste != 3 or random.randint(0, 20) == 5:
+                persons_database[new_person_index].knowledge_0['Общее образование'] = random.randint(min(age * 2, 100), 120)
         if age >= 25:
-            if persons_database[new_person_index]['caste'] < 3 or random.randint(0, 35) == 5:
-                persons_database[new_person_index]['knowledge_0']['Образование 2 уровня'] = random.randint(45, 100)
-            if persons_database[new_person_index]['caste'] < 3:
+            if persons_database[new_person_index].caste < 3 or random.randint(0, 35) == 5:
+                persons_database[new_person_index].knowledge_0['Образование 2 уровня'] = random.randint(45, 100)
+            if persons_database[new_person_index].caste < 3:
                 knowledge_pool = []
                 for k in knowledge_database:
                     if knowledge_database[k]['rank'] == 1:
                         knowledge_pool.append(k)
                 chance = random.randint(-5, len(knowledge_pool) - 1)
                 if chance >= 0:
-                    persons_database[new_person_index]['knowledge_1'].append(knowledge_pool[chance])
+                    persons_database[new_person_index].knowledge_1.append(knowledge_pool[chance])
                     del knowledge_pool[chance]
                 if age >= 35:
                     chance = random.randint(-5, len(knowledge_pool) - 1)
                     if chance >= 0:
-                        persons_database[new_person_index]['knowledge_1'].append(knowledge_pool[chance])
+                        persons_database[new_person_index].knowledge_1.append(knowledge_pool[chance])
 
         persons_database = random_mutations(persons_database, new_person_index, planet)
 
-    persons_database[new_person_index]['health'] = random.randint(40, 100) - (persons_database[new_person_index]['caste'] * 10)
-    if persons_database[new_person_index]['health'] < 20:
-        persons_database[new_person_index]['health'] = 20
-    persons_database[new_person_index]['state'] = 1
-    persons_database[new_person_index]['age'] = age
+    persons_database[new_person_index].health = random.randint(40, 100) - (persons_database[new_person_index].caste * 10)
+    if persons_database[new_person_index].health < 20:
+        persons_database[new_person_index].health = 20
+    persons_database[new_person_index].state = 1
+    persons_database[new_person_index].age = age
 
     if educated != 0:
-        if 'Общее образование' not in persons_database[new_person_index]['knowledge_0']:
-            persons_database[new_person_index]['knowledge_0']['Общее образование'] = 100
-        if 'Образование 2 уровня' not in persons_database[new_person_index]['knowledge_0']:
+        if 'Общее образование' not in persons_database[new_person_index].knowledge_0:
+            persons_database[new_person_index].knowledge_0['Общее образование'] = 100
+        if 'Образование 2 уровня' not in persons_database[new_person_index].knowledge_0:
             chance = random.randint(-5, 5)
-            if chance >= persons_database[new_person_index]['caste']:
-                persons_database[new_person_index]['knowledge_0']['Образование 2 уровня'] = random.randint(65, 120)
+            if chance >= persons_database[new_person_index].caste:
+                persons_database[new_person_index].knowledge_0['Образование 2 уровня'] = random.randint(65, 120)
         knowledge_pool = []
         for k in knowledge_database:
             if 0 < knowledge_database[k]['rank'] <= educated:
@@ -201,8 +188,18 @@ def person_generator(persons_database, planet, caste=2, age=0, parent1='', paren
         limit = educated
         while True:
             chance = random.randint(0, len(knowledge_pool) - 1)
-            if len(persons_database[new_person_index]['knowledge_' + str(knowledge_database[knowledge_pool[chance]]['rank'])]) <= knowledge_caste_allowance[persons_database[new_person_index]['caste']][knowledge_database[knowledge_pool[chance]]['rank']]:
-                persons_database[new_person_index]['knowledge_' + str(knowledge_database[knowledge_pool[chance]]['rank'])].append(knowledge_pool[chance])
+            if knowledge_database[knowledge_pool[chance]]['rank'] == 0:
+                if len(persons_database[new_person_index].knowledge_0) <= knowledge_caste_allowance[persons_database[new_person_index].caste][knowledge_database[knowledge_pool[chance]]['rank']]:
+                    persons_database[new_person_index].knowledge_0.append(knowledge_pool[chance])
+            elif knowledge_database[knowledge_pool[chance]]['rank'] == 1:
+                if len(persons_database[new_person_index].knowledge_1) <= knowledge_caste_allowance[persons_database[new_person_index].caste][knowledge_database[knowledge_pool[chance]]['rank']]:
+                    persons_database[new_person_index].knowledge_1.append(knowledge_pool[chance])
+            elif knowledge_database[knowledge_pool[chance]]['rank'] == 2:
+                if len(persons_database[new_person_index].knowledge_2) <= knowledge_caste_allowance[persons_database[new_person_index].caste][knowledge_database[knowledge_pool[chance]]['rank']]:
+                    persons_database[new_person_index].knowledge_2.append(knowledge_pool[chance])
+            elif knowledge_database[knowledge_pool[chance]]['rank'] == 3:
+                if len(persons_database[new_person_index].knowledge_3) <= knowledge_caste_allowance[persons_database[new_person_index].caste][knowledge_database[knowledge_pool[chance]]['rank']]:
+                    persons_database[new_person_index].knowledge_3.append(knowledge_pool[chance])
             del knowledge_pool[chance]
             limit -= 1
             if limit <= 0:
@@ -224,10 +221,10 @@ def random_mutations(persons_database, new_person_index, planet, x=2, y=4):
             limit += 10
         chance = random.randint(0, limit)
         if chance == 0:
-            for gene2 in persons_database[new_person_index]['genes']:
+            for gene2 in persons_database[new_person_index].genes:
                 if gene2[:3] == gene[:3]:
-                    index = persons_database[new_person_index]['genes'].index(gene2)
-                    persons_database[new_person_index]['genes'][index] = gene
+                    index = persons_database[new_person_index].genes.index(gene2)
+                    persons_database[new_person_index].genes[index] = gene
             count -= 1
         if count <= 0:
             break
@@ -244,10 +241,10 @@ def random_mutations(persons_database, new_person_index, planet, x=2, y=4):
             limit += 10
         chance = random.randint(0, limit)
         if chance == 0:
-            for gene2 in persons_database[new_person_index]['genes2']:
+            for gene2 in persons_database[new_person_index].genes2:
                 if gene2[:3] == gene[:3]:
-                    index = persons_database[new_person_index]['genes2'].index(gene2)
-                    persons_database[new_person_index]['genes2'][index] = gene
+                    index = persons_database[new_person_index].genes2.index(gene2)
+                    persons_database[new_person_index].genes2[index] = gene
             count -= 1
         if count <= 0:
             break
@@ -256,71 +253,71 @@ def random_mutations(persons_database, new_person_index, planet, x=2, y=4):
 
 def person_data(person_list, persons_database, person_info=''):
     subject = persons_database[person_list]
-    if subject['gender'] == 0:
-        if subject['title'] == 0:
+    if subject.gender == 0:
+        if subject.title == 0:
             person_info = 'Император'
-        elif subject['title'] == 1:
+        elif subject.title == 1:
             person_info = 'Герцог'
-        elif subject['title'] == 2:
+        elif subject.title == 2:
             person_info = 'Граф'
-        elif subject['title'] == 3:
+        elif subject.title == 3:
             person_info = 'Барон'
-        elif subject['title'] == 4:
+        elif subject.title == 4:
             person_info = 'Сквайр'
-        elif subject['title'] == 5:
+        elif subject.title == 5:
             person_info = ''
-    elif subject['gender'] == 1:
-        if subject['title'] == 0:
+    elif subject.gender == 1:
+        if subject.title == 0:
             person_info = 'Императрица'
-        elif subject['title'] == 1:
+        elif subject.title == 1:
             person_info = 'Герцогиня'
-        elif subject['title'] == 2:
+        elif subject.title == 2:
             person_info = 'Графиня'
-        elif subject['title'] == 3:
+        elif subject.title == 3:
             person_info = 'Баронесса'
-        elif subject['title'] == 4:
+        elif subject.title == 4:
             person_info = 'Леди'
-        elif subject['title'] == 5:
+        elif subject.title == 5:
             person_info = ''
-    person_info += ' ' + subject['name']
-    if subject['call'] != '':
-        if subject['call'][:1] != 'I' and subject['call'][:1] != 'V':
+    person_info += ' ' + subject.name
+    if subject.call != '':
+        if subject.call[:1] != 'I' and subject.call[:1] != 'V':
             person_info += '"'
         else:
             person_info += ' '
-        person_info += subject['call']
-        if subject['call'][:1] != 'I' and subject['call'][:1] != 'V':
+        person_info += subject.call
+        if subject.call[:1] != 'I' and subject.call[:1] != 'V':
             person_info += '"'
-    person_info += ' ' + subject['surname']
+    person_info += ' ' + subject.surname
 
-    if subject['house'] != '':
-        person_info += ', ' + subject['house']
+    if subject.house != '':
+        person_info += ', ' + subject.house
 
     person_info += ' @ @ Каста: '
 
-    if subject['caste'] == 0:
+    if subject.caste == 0:
         person_info += 'аристократы'
-    elif subject['caste'] == 1:
+    elif subject.caste == 1:
         person_info += 'слуги'
-    elif subject['caste'] == 2:
+    elif subject.caste == 2:
         person_info += 'пролы'
-    elif subject['caste'] == 3:
+    elif subject.caste == 3:
         person_info += 'рабы'
-    elif subject['caste'] == 4:
+    elif subject.caste == 4:
         person_info += 'клоны'
 
-    person_info += ' @ @ Родная планета: ' + subject['home_planet'] + ' @ Пол: '
+    person_info += ' @ @ Родная планета: ' + subject.home_planet + ' @ Пол: '
 
-    if subject['gender'] == 0:
+    if subject.gender == 0:
         person_info += ' мужской'
-    elif subject['gender'] == 1:
+    elif subject.gender == 1:
         person_info += ' женский'
 
-    person_info += ' @ @ Возраст: ' + str(subject['age']) + ' циклов @ Здоровье: ' + str(subject['health']) + '/100 @ @ '
+    person_info += ' @ @ Возраст: ' + str(subject.age) + ' циклов @ Здоровье: ' + str(subject.health) + '/100 @ @ '
     return person_info
 
 
-def person_ava(person_list, persons_database, images, show_mode):
+def person_ava(person_list, persons_database, images, show_mode, error_text, error_counter):
     ava = pygame.Surface((300, 600), pygame.SRCALPHA)
     # ava.fill('white')
     prompt = ''
@@ -339,11 +336,11 @@ def person_ava(person_list, persons_database, images, show_mode):
     }
 
     for ph in phenotype:
-        for g1 in subject['genes']:
+        for g1 in subject.genes:
             if g1[:3] == phenotype[ph][0]:
                 phenotype[ph][1] = g1[:4]
                 break
-        for g2 in subject['genes2']:
+        for g2 in subject.genes2:
             if g2[:3] == phenotype[ph][0]:
                 if genes_database[g2[:4]]['dominant'] > genes_database[phenotype[ph][1]]['dominant']:
                     phenotype[ph][1] = g2[:4]
@@ -352,7 +349,7 @@ def person_ava(person_list, persons_database, images, show_mode):
     # Тело
     prompt = 'bo'
     head_height = 110
-    if subject['gender'] == 0:
+    if subject.gender == 0:
         prompt += 'ma'
     else:
         prompt += 'fe'
@@ -374,9 +371,9 @@ def person_ava(person_list, persons_database, images, show_mode):
         head_height += 5
 
     # Волосы фоном
-    if subject['properties']['hairstyle'] == '1':
+    if subject.properties['hairstyle'] == '1':
         prompt_ = 'hb'
-        if subject['gender'] == 1:
+        if subject.gender == 1:
             prompt_ += 'fe'
             if phenotype['hair_gene'][1] == 'D1A5':
                 prompt_ = ''
@@ -408,8 +405,8 @@ def person_ava(person_list, persons_database, images, show_mode):
         prompt += 'tk'
         breast_height += 10
         breast_width += 5
-    if subject['gender'] == 0:
-        folder = 'body_' + str(subject['caste'])
+    if subject.gender == 0:
+        folder = 'body_' + str(subject.caste)
     else:
         folder = 'common_body'
         if phenotype['skin_gene'][1] == 'D4A0':
@@ -428,7 +425,7 @@ def person_ava(person_list, persons_database, images, show_mode):
     ava.blit(file, (0, 0))
 
     # Груди
-    if subject['gender'] == 1:
+    if subject.gender == 1:
         prompt_2 = 'br'
         if phenotype['tit_gene'][1] == 'D6A0':
             prompt_2 += 'me'
@@ -468,18 +465,22 @@ def person_ava(person_list, persons_database, images, show_mode):
     # Одежда
     if show_mode != 'off':
         if body_prompt[:6] == 'bofeno' or body_prompt[:6] == 'bofesh':
-            if subject['caste'] == 3:
+            if subject.caste == 3:
                 body = 'body_3/'
             else:
                 body = 'body_0/'
-            file = pygame.image.load("images/avatars/" + body + body_prompt[:8] + ".png").convert_alpha()
-            ava.blit(file, (0, 0))
+            try:
+                file = pygame.image.load("images/avatars/" + body + body_prompt[:8] + ".png").convert_alpha()
+                ava.blit(file, (0, 0))
+            except FileNotFoundError:
+                error_text = "images/avatars/" + body + body_prompt[:8] + ".png не обнаружен"
+                error_counter = 240
             # file = pygame.image.load("images/avatars/" + body + body_prompt[:8] + "_2.png").convert_alpha()
             # ava.blit(file, (99, head_height + breast_height))
 
     # Лицо
     prompt = 'fa'
-    if subject['gender'] == 1:
+    if subject.gender == 1:
         prompt += 'fe'
     else:
         prompt += 'ma'
@@ -495,7 +496,7 @@ def person_ava(person_list, persons_database, images, show_mode):
         prompt += 'gr'
     elif phenotype['skin_gene'][1] == 'D4A5':
         prompt += 're'
-    if subject['gender'] == 1:
+    if subject.gender == 1:
         if phenotype['face_gene'][1] == 'D8A0':
             prompt += 'a'
         elif phenotype['face_gene'][1] == 'D8A1':
@@ -506,7 +507,7 @@ def person_ava(person_list, persons_database, images, show_mode):
             prompt += 'd'
     else:
         prompt += 'me1'
-    if subject['gender'] == 1:
+    if subject.gender == 1:
         # Глаза
         prompt_e = 'eyfa'
         if phenotype['eye_gene'][1] == 'D7A0':
@@ -532,7 +533,7 @@ def person_ava(person_list, persons_database, images, show_mode):
         ava.blit(file, (101, head_height))
 
     # Волосы
-    if subject['gender'] == 1:
+    if subject.gender == 1:
         prompt = 'hf'
         prompt += 'fe'
     else:
@@ -551,14 +552,14 @@ def person_ava(person_list, persons_database, images, show_mode):
     elif phenotype['hair_gene'][1] == 'D1A4':
         prompt += 're'
     if prompt != '':
-        if subject['gender'] == 0:
+        if subject.gender == 0:
             prompt += 'st'
             prompt += '1'
             file = pygame.image.load("images/avatars/" + prompt + ".png").convert_alpha()
         else:
-            prompt += subject['properties']['hairstyle']
+            prompt += subject.properties['hairstyle']
             file = pygame.image.load("images/avatars/hair/" + prompt + ".png").convert_alpha()
         ava.blit(file, (101, head_height))
 
-    return ava
+    return ava, error_text, error_counter
 

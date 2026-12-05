@@ -51,6 +51,8 @@ game_state = {
 alpha = 200
 counter = 0
 noise = 0
+error_text = ''
+error_counter = 0
 ava = ''
 interface_mode = ''
 show_mode = ''
@@ -75,10 +77,14 @@ while True:
 
     clock.tick(60)
     fps = int(clock.get_fps())
-    control_click, mouse_wheel = controls()
+    control_click, mouse_wheel, persons_database, error_text, error_counter, ava = controls(persons_database, error_text, error_counter, ava)
     counter += 1
     if counter > 60:
         counter = 0
+    if error_counter > 0:
+        error_counter -= 1
+    else:
+        error_text = ''
     noise = int(counter/10)
     if mouse_wheel < 0:
         person_list += 1
@@ -96,7 +102,7 @@ while True:
         ava = ''
         old_show_mode = show_mode
     if ava == '':
-        ava = person_ava(person_list, persons_database, images, show_mode)
+        ava, error_text, error_counter = person_ava(person_list, persons_database, images, show_mode, error_text, error_counter)
 
     # Фон
     surface.blit(images['planet_green_bg'], (0, - 100))
@@ -131,6 +137,11 @@ while True:
     show_mode = create_button('Костюм', show_mode, 'off', 355, 610, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
 
     interface_display(interface_mode, fonts, surface, images, noise, counter, person_list, genes_database, persons_database)
+
+    # Сообщение об ошибке
+    if error_text != '':
+        text_plate(surface, images, 760, 480, 400, 62, '#992300', '#8ED7FF', alpha, noise)
+        display_text(error_text, 400, surface, fonts['text_20'], 20, 780, 500, 'white')
 
     surface.blit(fonts['text_20'].render('FPS:' + str(fps), True, 'white'), (10, 1050))
     screen.blit(surface, (0, 0))

@@ -40,53 +40,53 @@ def interface_display(interface_mode, fonts, surface, images, noise, counter, pe
             if ch[-1:] == '0':
                 marker = ch[:-1]
                 # surface.blit(fonts['text_30'].render('[' + marker + ']', True, 'white'), (770, cell_h))
-                for num in range(len(persons_database[person_list]['genes'])):
-                    g = persons_database[person_list]['genes'][num]
-                    g2 = persons_database[person_list]['genes2'][num]
+                for num in range(len(persons_database[person_list].genes)):
+                    g = persons_database[person_list].genes[num]
+                    g2 = persons_database[person_list].genes2[num]
                     biggest = 1
                     if genes_database[g[:4]]['dominant'] < genes_database[g2[:4]]['dominant']:
                         biggest = 2
                     elif genes_database[g[:4]]['dominant'] == genes_database[g2[:4]]['dominant']:
                         biggest = 3
                     if g[:3] == marker:
-                        gene_text1 = 0
-                        gene_text2 = 0
-                        if True: # g[-1:] == '+' or g[:1] == 'D':
-                            gene_text1 = 1
-                            plate.fill(color_palette[genes_database[g[:4]]['dominant']])
-                            plate.set_alpha(255)
-                            surface.blit(plate, (751, cell_h - 9))
-                            display_text('[' + g[:4] + ']', 300, surface, fonts['text_30'], 30, 770, cell_h, 'white')
-                            # Всплывающая подсказка
-                            if pygame.Rect(751, cell_h - 9, 98, 48).collidepoint(pygame.mouse.get_pos()):
-                                helper_screen.blit(helper_plate, (pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1] - 40))
-                                display_text(genes_database[g[:4]]['name'], 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] - 30, 'white')
+                        # gene_text1 = 0
+                        # gene_text2 = 0
+                        # if True: # g[-1:] == '+' or g[:1] == 'D':
+                        gene_text1 = 1
+                        plate.fill(color_palette[genes_database[g[:4]]['dominant']])
+                        plate.set_alpha(255)
+                        surface.blit(plate, (751, cell_h - 9))
+                        display_text('[' + g[:4] + ']', 300, surface, fonts['text_30'], 30, 770, cell_h, 'white')
+                        # Всплывающая подсказка
+                        if pygame.Rect(751, cell_h - 9, 98, 48).collidepoint(pygame.mouse.get_pos()):
+                            helper_screen.blit(helper_plate, (pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1] - 40))
+                            display_text(genes_database[g[:4]]['name'], 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] - 30, 'white')
 
-                            if biggest == 2:
-                                plate.fill('black')
-                                plate.set_alpha(150)
-                                surface.blit(plate, (751, cell_h - 9))
+                        if biggest == 2:
+                            plate.fill('black')
+                            plate.set_alpha(150)
+                            surface.blit(plate, (751, cell_h - 9))
                         # else:
                         #     plate.fill('black')
                         #     plate.set_alpha(255)
                         #     surface.blit(plate, (751, cell_h - 9))
                         #     surface.blit(fonts['text_30'].render('???', True, 'black'), (775 + 1, cell_h + 1))
                         #     surface.blit(fonts['text_30'].render('???', True, 'white'), (775, cell_h))
-                        if True: # g2[-1:] == '+' or g2[:1] == 'D':
-                            gene_text2 = 1
-                            plate.fill(color_palette[genes_database[g2[:4]]['dominant']])
-                            plate.set_alpha(255)
-                            surface.blit(plate, (851, cell_h - 9))
-                            display_text('[' + g2[:4] + ']', 300, surface, fonts['text_30'], 30, 870, cell_h, 'white')
-                            # Всплывающая подсказка
-                            if pygame.Rect(851, cell_h - 9, 98, 48).collidepoint(pygame.mouse.get_pos()):
-                                helper_screen.blit(helper_plate, (pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1] - 40))
-                                display_text(genes_database[g2[:4]]['name'], 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] - 30, 'white')
+                        # if True: # g2[-1:] == '+' or g2[:1] == 'D':
+                        gene_text2 = 1
+                        plate.fill(color_palette[genes_database[g2[:4]]['dominant']])
+                        plate.set_alpha(255)
+                        surface.blit(plate, (851, cell_h - 9))
+                        display_text('[' + g2[:4] + ']', 300, surface, fonts['text_30'], 30, 870, cell_h, 'white')
+                        # Всплывающая подсказка
+                        if pygame.Rect(851, cell_h - 9, 98, 48).collidepoint(pygame.mouse.get_pos()):
+                            helper_screen.blit(helper_plate, (pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1] - 40))
+                            display_text(genes_database[g2[:4]]['name'], 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] - 30, 'white')
 
-                            if biggest == 1:
-                                plate.fill('black')
-                                plate.set_alpha(150)
-                                surface.blit(plate, (851, cell_h - 9))
+                        if biggest == 1:
+                            plate.fill('black')
+                            plate.set_alpha(150)
+                            surface.blit(plate, (851, cell_h - 9))
                         # else:
                         #     plate.fill('black')
                         #     plate.set_alpha(255)
@@ -124,19 +124,19 @@ def interface_display(interface_mode, fonts, surface, images, noise, counter, pe
     elif interface_mode == 'knowledge':
         text_plate(surface, images, 600, 20, 720, 1002, '#544600', '#8ED7FF', 150, noise)
         plate = pygame.Surface((198, 48))
-        grade_1_knowledge = persons_database[person_list]['knowledge_1']
-        grade_2_knowledge = persons_database[person_list]['knowledge_2']
-        grade_3_knowledge = persons_database[person_list]['knowledge_3']
+        grade_1_knowledge = persons_database[person_list].knowledge_1
+        grade_2_knowledge = persons_database[person_list].knowledge_2
+        grade_3_knowledge = persons_database[person_list].knowledge_3
 
-        dif = knowledge_caste_allowance[persons_database[person_list]['caste']][1] - len(grade_1_knowledge)
+        dif = knowledge_caste_allowance[persons_database[person_list].caste][1] - len(grade_1_knowledge)
         if dif > 0:
             for c in range(dif):
                 grade_1_knowledge.append('Свободный слот')
-        dif = knowledge_caste_allowance[persons_database[person_list]['caste']][2] - len(grade_2_knowledge)
+        dif = knowledge_caste_allowance[persons_database[person_list].caste][2] - len(grade_2_knowledge)
         if dif > 0:
             for c in range(dif):
                 grade_2_knowledge.append('Свободный слот')
-        dif = knowledge_caste_allowance[persons_database[person_list]['caste']][3] - len(grade_3_knowledge)
+        dif = knowledge_caste_allowance[persons_database[person_list].caste][3] - len(grade_3_knowledge)
         if dif > 0:
             for c in range(dif):
                 grade_3_knowledge.append('Свободный слот')
@@ -146,9 +146,9 @@ def interface_display(interface_mode, fonts, surface, images, noise, counter, pe
         cell_w = 660
         display_text('Общие знания:', 300, surface, fonts['text_30'], 30, 630, cell_h, 'white')
         cell_h += 60
-        for ck in persons_database[person_list]['knowledge_0']:
+        for ck in persons_database[person_list].knowledge_0:
             plate.fill('#3D140E')
-            subplate = pygame.Surface((min(200, persons_database[person_list]['knowledge_0'][ck]) * 2 - 2, 48))
+            subplate = pygame.Surface((min(200, persons_database[person_list].knowledge_0[ck]) * 2 - 2, 48))
             subplate.fill('#005151')
             plate.blit(subplate, (0,0))
             surface.blit(plate, (cell_w, cell_h))
@@ -211,7 +211,6 @@ def interface_display(interface_mode, fonts, surface, images, noise, counter, pe
                 if cell_w == 1260:
                     cell_w = 660
                     cell_h += 50
-
 
     elif interface_mode == 'implants':
         text_plate(surface, images, 600, 20, 720, 1002, '#03193F', '#8ED7FF', 150, noise)
