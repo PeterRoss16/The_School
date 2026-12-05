@@ -467,6 +467,8 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
         if body_prompt[:6] == 'bofeno' or body_prompt[:6] == 'bofesh':
             if subject.caste == 3:
                 body = 'body_3/'
+            elif subject.caste == 2:
+                body = 'body_2/'
             else:
                 body = 'body_0/'
             try:

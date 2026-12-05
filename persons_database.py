@@ -5,6 +5,7 @@ persons_database = {
     1: Person(),
     2: Person(),
     3: Person(),
+    4: Person(),
 }
 
 persons_database[0].name = 'Гектор'
@@ -158,3 +159,39 @@ persons_database[3].knowledge_0 = {
 persons_database[3].knowledge_1 = []
 persons_database[3].knowledge_2 = []
 persons_database[3].knowledge_3 = []
+
+
+persons_database[4].name = 'Пролка'
+persons_database[4].type = ''
+persons_database[4].call = ''
+persons_database[4].surname = 'Тест'
+persons_database[4].house = ''
+persons_database[4].title = 5
+persons_database[4].caste = 2
+persons_database[4].gender = 1
+persons_database[4].age = 28
+persons_database[4].state = 1
+persons_database[4].health = 37
+persons_database[4].will = 93
+persons_database[4].intellect = 71
+persons_database[4].charisma = 63
+persons_database[4].relations = {}
+persons_database[4].spouses = []
+persons_database[4].parents = []
+persons_database[4].children = []
+persons_database[4].concubines = []
+persons_database[4].home_planet = 'Саламанка'
+persons_database[4].genes = ['A1A0', 'A2A1', 'B1A1', 'C1A2', 'C2A1', 'C3A2', 'D1A3', 'D2A0', 'D3A1', 'D4A2', 'D5A0', 'D6A0', 'D7A2', 'D8A0',]
+persons_database[4].genes2 = ['A1A1', 'A2A1', 'B1A1', 'C1A2', 'C2A0', 'C3A2', 'D1A3', 'D2A0', 'D3A2', 'D4A2', 'D5A0', 'D6A2', 'D7A2', 'D8A0', ]
+persons_database[4].implants = []
+persons_database[4].properties = {
+            'hairstyle': '3',
+        }
+persons_database[4].knowledge_0 = {
+            'Универсальный язык': 76,
+            'Язык и культура Саламанки': 88,
+            'Общее образование': 90,
+        }
+persons_database[4].knowledge_1 = []
+persons_database[4].knowledge_2 = []
+persons_database[4].knowledge_3 = []
