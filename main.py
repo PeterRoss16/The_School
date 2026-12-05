@@ -53,6 +53,8 @@ counter = 0
 noise = 0
 ava = ''
 interface_mode = ''
+show_mode = ''
+old_show_mode = ''
 
 persons_database = person_generator(persons_database, 'Иден', 0,0,0,1)
 for p in range(100):
@@ -90,8 +92,11 @@ while True:
         person_list = person_list_min
 
     person_info = person_data(person_list, persons_database)
+    if old_show_mode != show_mode:
+        ava = ''
+        old_show_mode = show_mode
     if ava == '':
-        ava = person_ava(person_list, persons_database, images)
+        ava = person_ava(person_list, persons_database, images, show_mode)
 
     # Фон
     surface.blit(images['planet_green_bg'], (0, - 100))
@@ -122,6 +127,8 @@ while True:
     interface_mode = create_button('Знания', interface_mode, 'knowledge', 355, 180, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
     interface_mode = create_button('Импланты', interface_mode, 'implants', 355, 245, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
     interface_mode = create_button('Отношения', interface_mode, 'relations', 355, 310, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+
+    show_mode = create_button('Костюм', show_mode, 'off', 355, 610, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
 
     interface_display(interface_mode, fonts, surface, images, noise, counter, person_list, genes_database, persons_database)
 
