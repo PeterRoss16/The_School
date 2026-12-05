@@ -14,7 +14,7 @@ def person_generator(persons_database, planet, caste=2, age=0, parent1='', paren
     persons_database[new_person_index] = Person()
     persons_database[new_person_index].gender = random.randint(0, 1)
     persons_database[new_person_index].home_planet = planet
-    persons_database[new_person_index].properties['hairstyle'] = str(random.randint(1,2))
+    persons_database[new_person_index].properties['hairstyle'] = str(random.randint(1,4))
     if persons_database[new_person_index].gender == 0:
         persons_database[new_person_index].name = male_names_database[planet][random.randint(0, len(male_names_database[planet]) - 1)]
     else:
@@ -357,7 +357,7 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
         prompt += 'no'
     elif phenotype['height_gene'][1] == 'D2A1':
         prompt += 'mi'
-        head_height = 230
+        head_height = 235
     elif phenotype['height_gene'][1] == 'D2A2':
         prompt += 'sh'
         head_height = 150
@@ -404,7 +404,7 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
     elif phenotype['fat_gene'][1] == 'D5A2':
         prompt += 'tk'
         breast_height += 10
-        breast_width += 5
+        # breast_width += 5
     if subject.gender == 0:
         folder = 'body_' + str(subject.caste)
     else:
@@ -464,19 +464,46 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
 
     # Одежда
     if show_mode != 'off':
-        if body_prompt[:6] == 'bofeno' or body_prompt[:6] == 'bofesh':
+        if body_prompt[:6] == 'bofeno' or body_prompt[:6] == 'bofesh' or body_prompt[:6] == 'bofemi':
             if subject.caste == 3:
                 body = 'body_3/'
             elif subject.caste == 2:
                 body = 'body_2/'
+            elif subject.caste == 1:
+                body = 'body_1/'
+            elif subject.caste == 4:
+                body = 'body_4/'
             else:
                 body = 'body_0/'
+            if subject.home_planet == 'Саламанка' and subject.caste == 0:
+                correction = '1'
+            else:
+                correction = ''
             try:
-                file = pygame.image.load("images/avatars/" + body + body_prompt[:8] + ".png").convert_alpha()
+                file = pygame.image.load("images/avatars/" + body + body_prompt[:8] + correction + ".png").convert_alpha()
                 ava.blit(file, (0, 0))
             except FileNotFoundError:
                 error_text = "images/avatars/" + body + body_prompt[:8] + ".png не обнаружен"
                 error_counter = 240
+            # Груди
+            if subject.gender == 1:
+                prompt_2 = 'br'
+                if phenotype['tit_gene'][1] == 'D6A0':
+                    prompt_2 += 'me'
+                elif phenotype['tit_gene'][1] == 'D6A1':
+                    prompt_2 += 'sm'
+                elif phenotype['tit_gene'][1] == 'D6A2':
+                    if phenotype['fat_gene'][1] == 'D5A1':
+                        prompt_2 += 'me'
+                    else:
+                        prompt_2 += 'la'
+                        breast_height += 5
+                file = pygame.image.load("images/avatars/" + body + prompt_2 + correction + ".png").convert_alpha()
+                tit = pygame.Surface((100, 100), pygame.SRCALPHA)
+                tit.blit(file, (0, 0))
+                ava.blit(tit, (99 - breast_width, head_height + breast_height))
+                second_tit = pygame.transform.flip(tit, True, False)
+                ava.blit(second_tit, (99 + breast_width, head_height + breast_height))
             # file = pygame.image.load("images/avatars/" + body + body_prompt[:8] + "_2.png").convert_alpha()
             # ava.blit(file, (99, head_height + breast_height))
 
