@@ -14,6 +14,7 @@ def person_generator(persons_database, planet, caste=2, age=0, parent1='', paren
     persons_database[new_person_index] = Person()
     persons_database[new_person_index].gender = random.randint(0, 1)
     persons_database[new_person_index].home_planet = planet
+    persons_database[new_person_index].school_pos = 0
     persons_database[new_person_index].properties['hairstyle'] = str(random.randint(1,4))
     if persons_database[new_person_index].gender == 0:
         persons_database[new_person_index].name = male_names_database[planet][random.randint(0, len(male_names_database[planet]) - 1)]
@@ -357,6 +358,8 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
         prompt += 'fe'
     if phenotype['height_gene'][1] == 'D2A0':
         prompt += 'no'
+        if phenotype['fat_gene'][1] == 'D5A1':
+            head_shift = - 3
     elif phenotype['height_gene'][1] == 'D2A1':
         prompt += 'mi'
         head_height = 235
@@ -373,6 +376,8 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
             head_shift = - 5
     if phenotype['face_gene'][1] == 'D8A2':
         head_height += 5
+    if subject.gender == 0:
+        head_height -= 15
 
     # Волосы фоном
     if subject.properties['hairstyle'] == '1':
@@ -410,7 +415,7 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
         breast_height += 10
         if phenotype['height_gene'][1] == 'D2A4':
             breast_width += 15
-    if subject.gender == 0:
+    if subject.gender == 0 and prompt[:8] != 'bomanono':
         folder = 'body_' + str(subject.caste)
     else:
         folder = 'common_body'
@@ -468,13 +473,28 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
             elif phenotype['skin_gene'][1] == 'D4A5':
                 overlap.fill('#E39780')
             ava.blit(overlap, (99 + 42, head_height + breast_height + 35))
+    # Пенисы
+    elif prompt[:8] == 'bomanono':
+        prompt_2 = 'pesm'
+        # if phenotype['tit_gene'][1] == 'D6A0':
+        #     prompt_2 += 'me'
+        # elif phenotype['tit_gene'][1] == 'D6A1':
+        #     prompt_2 += 'sm'
+        # elif phenotype['tit_gene'][1] == 'D6A2':
+        #     prompt_2 += 'la'
+        prompt_2 += prompt[-2:]
+        file = pygame.image.load("images/avatars/breast/" + prompt_2 + ".png").convert_alpha()
+        ava.blit(file, (95, head_height + breast_height + 123))
+
 
     body_prompt = prompt
 
     # Одежда
     if show_mode != 'off':
         if body_prompt[:6] == 'bofeno' or body_prompt[:6] == 'bofesh' or body_prompt[:6] == 'bofemi' or body_prompt[:6] == 'bofemi' or body_prompt[:6] == 'bofemi' or body_prompt[:6] == 'bofeta' or body_prompt[:6] == 'bofegi':
-            if subject.caste == 3:
+            if subject.school_pos == 1:
+                body = 'body_school/'
+            elif subject.caste == 3:
                 body = 'body_3/'
             elif subject.caste == 2:
                 body = 'body_2/'
@@ -538,7 +558,7 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
         prompt += 'gr'
     elif phenotype['skin_gene'][1] == 'D4A5':
         prompt += 're'
-    if subject.gender == 1:
+    if subject.gender == 1 or phenotype['face_gene'][1] == 'D8A0':
         if phenotype['face_gene'][1] == 'D8A0':
             prompt += 'a'
         elif phenotype['face_gene'][1] == 'D8A1':
@@ -571,9 +591,29 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
         lips_file = pygame.image.load("images/avatars/face/lips.png").convert_alpha()
         ava.blit(lips_file, (101 + head_shift, head_height))
     else:
+        prompt_e = 'eyma'
+        if phenotype['eye_gene'][1] == 'D7A0':
+            prompt_e += 'gr'
+        elif phenotype['eye_gene'][1] == 'D7A1':
+            prompt_e += 'br'
+        elif phenotype['eye_gene'][1] == 'D7A2':
+            prompt_e += 'ba'
+        elif phenotype['eye_gene'][1] == 'D7A3':
+            prompt_e += 'bl'
+        elif phenotype['eye_gene'][1] == 'D7A4':
+            prompt_e += 'ye'
+        elif phenotype['eye_gene'][1] == 'D7A5':
+            prompt_e += 're'
         try:
-            file = pygame.image.load("images/avatars/" + prompt + ".png").convert_alpha()
+            if phenotype['face_gene'][1] == 'D8A0':
+                file = pygame.image.load("images/avatars/face/" + prompt + ".png").convert_alpha()
+            else:
+                file = pygame.image.load("images/avatars/" + prompt + ".png").convert_alpha()
+            eye_file = pygame.image.load("images/avatars/face/" + prompt_e + ".png").convert_alpha()
             ava.blit(file, (101 + head_shift, head_height))
+            ava.blit(eye_file, (101 + head_shift, head_height))
+            lips_file = pygame.image.load("images/avatars/face/malips.png").convert_alpha()
+            ava.blit(lips_file, (101 + head_shift, head_height))
         except FileNotFoundError:
             error_text = "images/avatars/" + prompt + ".png не обнаружен"
             error_counter = 240
@@ -582,6 +622,9 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
     if subject.gender == 1:
         prompt = 'hf'
         prompt += 'fe'
+    elif subject.properties['hairstyle'] == '1':
+        prompt = 'hf'
+        prompt += 'ma'
     else:
         prompt = 'ha'
         prompt += 'ma'
@@ -598,7 +641,7 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
     elif phenotype['hair_gene'][1] == 'D1A4':
         prompt += 're'
     if prompt != '':
-        if subject.gender == 0:
+        if subject.gender == 0 and subject.properties['hairstyle'] != '1':
             prompt += 'st'
             prompt += '1'
             file = pygame.image.load("images/avatars/" + prompt + ".png").convert_alpha()
