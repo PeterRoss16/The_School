@@ -11,6 +11,12 @@ persons_database = {
     7: Person(),
     8: Person(),
     9: Person(),
+    10: Person(),
+    11: Person(),
+    12: Person(),
+    13: Person(),
+    14: Person(),
+    15: Person(),
 }
 
 persons_database[0].name = 'Гектор'
@@ -378,3 +384,219 @@ persons_database[9].knowledge_0 = {
 persons_database[9].knowledge_1 = []
 persons_database[9].knowledge_2 = []
 persons_database[9].knowledge_3 = []
+
+
+persons_database[10].name = 'Рабыня'
+persons_database[10].type = ''
+persons_database[10].call = ''
+persons_database[10].surname = 'Тест'
+persons_database[10].house = ''
+persons_database[10].title = 5
+persons_database[10].caste = 3
+persons_database[10].gender = 1
+persons_database[10].age = 28
+persons_database[10].state = 1
+persons_database[10].health = 37
+persons_database[10].will = 93
+persons_database[10].intellect = 71
+persons_database[10].charisma = 63
+persons_database[10].relations = {}
+persons_database[10].spouses = []
+persons_database[10].parents = []
+persons_database[10].children = []
+persons_database[10].concubines = []
+persons_database[10].home_planet = 'Саламанка'
+persons_database[10].genes = ['A1A0', 'A2A1', 'B1A1', 'C1A2', 'C2A1', 'C3A2', 'D1A2', 'D2A3', 'D3A1', 'D4A1', 'D5A0', 'D6A1', 'D7A2', 'D8A2',]
+persons_database[10].genes2 = ['A1A1', 'A2A1', 'B1A1', 'C1A2', 'C2A0', 'C3A2', 'D1A2', 'D2A3', 'D3A2', 'D4A1', 'D5A0', 'D6A1', 'D7A2', 'D8A2', ]
+persons_database[10].implants = []
+persons_database[10].properties = {
+            'hairstyle': '3',
+        }
+persons_database[10].knowledge_0 = {
+            'Универсальный язык': 76,
+            'Язык и культура Саламанки': 88,
+            'Общее образование': 90,
+        }
+persons_database[10].knowledge_1 = []
+persons_database[10].knowledge_2 = []
+persons_database[10].knowledge_3 = []
+
+
+persons_database[11].name = 'Рабыня'
+persons_database[11].type = ''
+persons_database[11].call = ''
+persons_database[11].surname = 'Тест'
+persons_database[11].house = ''
+persons_database[11].title = 5
+persons_database[11].caste = 3
+persons_database[11].gender = 1
+persons_database[11].age = 28
+persons_database[11].state = 1
+persons_database[11].health = 37
+persons_database[11].will = 93
+persons_database[11].intellect = 71
+persons_database[11].charisma = 63
+persons_database[11].relations = {}
+persons_database[11].spouses = []
+persons_database[11].parents = []
+persons_database[11].children = []
+persons_database[11].concubines = []
+persons_database[11].home_planet = 'Саламанка'
+persons_database[11].genes = ['A1A0', 'A2A1', 'B1A1', 'C1A2', 'C2A1', 'C3A2', 'D1A3', 'D2A3', 'D3A1', 'D4A3', 'D5A2', 'D6A2', 'D7A1', 'D8A3',]
+persons_database[11].genes2 = ['A1A1', 'A2A1', 'B1A1', 'C1A2', 'C2A0', 'C3A2', 'D1A3', 'D2A3', 'D3A2', 'D4A3', 'D5A2', 'D6A2', 'D7A1', 'D8A3', ]
+persons_database[11].implants = []
+persons_database[11].properties = {
+            'hairstyle': '2',
+        }
+persons_database[11].knowledge_0 = {
+            'Универсальный язык': 76,
+            'Язык и культура Саламанки': 88,
+            'Общее образование': 90,
+        }
+persons_database[11].knowledge_1 = []
+persons_database[11].knowledge_2 = []
+persons_database[11].knowledge_3 = []
+
+
+persons_database[12].name = 'Рабыня'
+persons_database[12].type = ''
+persons_database[12].call = ''
+persons_database[12].surname = 'Тест'
+persons_database[12].house = ''
+persons_database[12].title = 5
+persons_database[12].caste = 3
+persons_database[12].gender = 1
+persons_database[12].age = 28
+persons_database[12].state = 1
+persons_database[12].health = 37
+persons_database[12].will = 93
+persons_database[12].intellect = 71
+persons_database[12].charisma = 63
+persons_database[12].relations = {}
+persons_database[12].spouses = []
+persons_database[12].parents = []
+persons_database[12].children = []
+persons_database[12].concubines = []
+persons_database[12].home_planet = 'Саламанка'
+persons_database[12].genes = ['A1A0', 'A2A1', 'B1A1', 'C1A2', 'C2A1', 'C3A2', 'D1A0', 'D2A3', 'D3A1', 'D4A2', 'D5A1', 'D6A1', 'D7A4', 'D8A1',]
+persons_database[12].genes2 = ['A1A1', 'A2A1', 'B1A1', 'C1A2', 'C2A0', 'C3A2', 'D1A0', 'D2A3', 'D3A2', 'D4A2', 'D5A1', 'D6A1', 'D7A4', 'D8A1', ]
+persons_database[12].implants = []
+persons_database[12].properties = {
+            'hairstyle': '4',
+        }
+persons_database[12].knowledge_0 = {
+            'Универсальный язык': 76,
+            'Язык и культура Саламанки': 88,
+            'Общее образование': 90,
+        }
+persons_database[12].knowledge_1 = []
+persons_database[12].knowledge_2 = []
+persons_database[12].knowledge_3 = []
+
+
+persons_database[13].name = 'Рабыня'
+persons_database[13].type = ''
+persons_database[13].call = ''
+persons_database[13].surname = 'Тест'
+persons_database[13].house = ''
+persons_database[13].title = 5
+persons_database[13].caste = 3
+persons_database[13].gender = 1
+persons_database[13].age = 28
+persons_database[13].state = 1
+persons_database[13].health = 37
+persons_database[13].will = 93
+persons_database[13].intellect = 71
+persons_database[13].charisma = 63
+persons_database[13].relations = {}
+persons_database[13].spouses = []
+persons_database[13].parents = []
+persons_database[13].children = []
+persons_database[13].concubines = []
+persons_database[13].home_planet = 'Саламанка'
+persons_database[13].genes = ['A1A0', 'A2A1', 'B1A1', 'C1A2', 'C2A1', 'C3A2', 'D1A4', 'D2A4', 'D3A1', 'D4A5', 'D5A0', 'D6A1', 'D7A3', 'D8A3',]
+persons_database[13].genes2 = ['A1A1', 'A2A1', 'B1A1', 'C1A2', 'C2A0', 'C3A2', 'D1A4', 'D2A4', 'D3A2', 'D4A5', 'D5A0', 'D6A1', 'D7A3', 'D8A3', ]
+persons_database[13].implants = []
+persons_database[13].properties = {
+            'hairstyle': '1',
+        }
+persons_database[13].knowledge_0 = {
+            'Универсальный язык': 76,
+            'Язык и культура Саламанки': 88,
+            'Общее образование': 90,
+        }
+persons_database[13].knowledge_1 = []
+persons_database[13].knowledge_2 = []
+persons_database[13].knowledge_3 = []
+
+
+persons_database[14].name = 'Рабыня'
+persons_database[14].type = ''
+persons_database[14].call = ''
+persons_database[14].surname = 'Тест'
+persons_database[14].house = ''
+persons_database[14].title = 5
+persons_database[14].caste = 3
+persons_database[14].gender = 1
+persons_database[14].age = 28
+persons_database[14].state = 1
+persons_database[14].health = 37
+persons_database[14].will = 93
+persons_database[14].intellect = 71
+persons_database[14].charisma = 63
+persons_database[14].relations = {}
+persons_database[14].spouses = []
+persons_database[14].parents = []
+persons_database[14].children = []
+persons_database[14].concubines = []
+persons_database[14].home_planet = 'Саламанка'
+persons_database[14].genes = ['A1A0', 'A2A1', 'B1A1', 'C1A2', 'C2A1', 'C3A2', 'D1A5', 'D2A4', 'D3A1', 'D4A4', 'D5A1', 'D6A0', 'D7A5', 'D8A1',]
+persons_database[14].genes2 = ['A1A1', 'A2A1', 'B1A1', 'C1A2', 'C2A0', 'C3A2', 'D1A5', 'D2A4', 'D3A2', 'D4A4', 'D5A1', 'D6A0', 'D7A5', 'D8A1', ]
+persons_database[14].implants = []
+persons_database[14].properties = {
+            'hairstyle': '1',
+        }
+persons_database[14].knowledge_0 = {
+            'Универсальный язык': 76,
+            'Язык и культура Саламанки': 88,
+            'Общее образование': 90,
+        }
+persons_database[14].knowledge_1 = []
+persons_database[14].knowledge_2 = []
+persons_database[14].knowledge_3 = []
+
+
+persons_database[15].name = 'Рабыня'
+persons_database[15].type = ''
+persons_database[15].call = ''
+persons_database[15].surname = 'Тест'
+persons_database[15].house = ''
+persons_database[15].title = 5
+persons_database[15].caste = 3
+persons_database[15].gender = 1
+persons_database[15].age = 28
+persons_database[15].state = 1
+persons_database[15].health = 37
+persons_database[15].will = 93
+persons_database[15].intellect = 71
+persons_database[15].charisma = 63
+persons_database[15].relations = {}
+persons_database[15].spouses = []
+persons_database[15].parents = []
+persons_database[15].children = []
+persons_database[15].concubines = []
+persons_database[15].home_planet = 'Саламанка'
+persons_database[15].genes = ['A1A0', 'A2A1', 'B1A1', 'C1A2', 'C2A1', 'C3A2', 'D1A1', 'D2A4', 'D3A1', 'D4A0', 'D5A2', 'D6A2', 'D7A3', 'D8A0',]
+persons_database[15].genes2 = ['A1A1', 'A2A1', 'B1A1', 'C1A2', 'C2A0', 'C3A2', 'D1A1', 'D2A4', 'D3A2', 'D4A0', 'D5A2', 'D6A2', 'D7A3', 'D8A0', ]
+persons_database[15].implants = []
+persons_database[15].properties = {
+            'hairstyle': '3',
+        }
+persons_database[15].knowledge_0 = {
+            'Универсальный язык': 76,
+            'Язык и культура Саламанки': 88,
+            'Общее образование': 90,
+        }
+persons_database[15].knowledge_1 = []
+persons_database[15].knowledge_2 = []
+persons_database[15].knowledge_3 = []

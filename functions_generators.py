@@ -21,6 +21,7 @@ def person_generator(persons_database, planet, caste=2, age=0, parent1='', paren
         persons_database[new_person_index].name = female_names_database[planet][random.randint(0, len(female_names_database[planet]) - 1)]
     persons_database[new_person_index].call = ''
     if parent1 != '':
+        print(new_person_index, persons_database[new_person_index].gender)
         if persons_database[new_person_index].name == persons_database[parent1].name:
             persons_database[new_person_index].call = 'II'
             if persons_database[parent1].call == 'II':
@@ -349,6 +350,7 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
     # Тело
     prompt = 'bo'
     head_height = 110
+    head_shift = 0
     if subject.gender == 0:
         prompt += 'ma'
     else:
@@ -363,10 +365,12 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
         head_height = 150
     elif phenotype['height_gene'][1] == 'D2A3':
         prompt += 'ta'
-        head_height = 60
+        head_height = 65
     elif phenotype['height_gene'][1] == 'D2A4':
         prompt += 'gi'
-        head_height = 30
+        head_height = 35
+        if phenotype['fat_gene'][1] == 'D5A2':
+            head_shift = - 5
     if phenotype['face_gene'][1] == 'D8A2':
         head_height += 5
 
@@ -390,7 +394,7 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
             if prompt_ != '':
                 prompt_ += '1'
                 file = pygame.image.load("images/avatars/hair/" + prompt_ + ".png").convert_alpha()
-                ava.blit(file, (101, head_height))
+                ava.blit(file, (101 + head_shift, head_height))
 
     # Фигура
     breast_height = 90
@@ -404,7 +408,8 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
     elif phenotype['fat_gene'][1] == 'D5A2':
         prompt += 'tk'
         breast_height += 10
-        # breast_width += 5
+        if phenotype['height_gene'][1] == 'D2A4':
+            breast_width += 15
     if subject.gender == 0:
         folder = 'body_' + str(subject.caste)
     else:
@@ -421,8 +426,12 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
             prompt += 'gr'
         elif phenotype['skin_gene'][1] == 'D4A5':
             prompt += 're'
-    file = pygame.image.load("images/avatars/" + folder + '/' + prompt + ".png").convert_alpha()
-    ava.blit(file, (0, 0))
+    try:
+        file = pygame.image.load("images/avatars/" + folder + '/' + prompt + ".png").convert_alpha()
+        ava.blit(file, (0, 0))
+    except FileNotFoundError:
+        error_text = "images/avatars/" + folder + '/' + prompt + ".png не обнаружен"
+        error_counter = 240
 
     # Груди
     if subject.gender == 1:
@@ -464,7 +473,7 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
 
     # Одежда
     if show_mode != 'off':
-        if body_prompt[:6] == 'bofeno' or body_prompt[:6] == 'bofesh' or body_prompt[:6] == 'bofemi':
+        if body_prompt[:6] == 'bofeno' or body_prompt[:6] == 'bofesh' or body_prompt[:6] == 'bofemi' or body_prompt[:6] == 'bofemi' or body_prompt[:6] == 'bofemi' or body_prompt[:6] == 'bofeta' or body_prompt[:6] == 'bofegi':
             if subject.caste == 3:
                 body = 'body_3/'
             elif subject.caste == 2:
@@ -498,12 +507,16 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
                     else:
                         prompt_2 += 'la'
                         breast_height += 5
-                file = pygame.image.load("images/avatars/" + body + prompt_2 + correction + ".png").convert_alpha()
-                tit = pygame.Surface((100, 100), pygame.SRCALPHA)
-                tit.blit(file, (0, 0))
-                ava.blit(tit, (99 - breast_width, head_height + breast_height))
-                second_tit = pygame.transform.flip(tit, True, False)
-                ava.blit(second_tit, (99 + breast_width, head_height + breast_height))
+                try:
+                    file = pygame.image.load("images/avatars/" + body + prompt_2 + correction + ".png").convert_alpha()
+                    tit = pygame.Surface((100, 100), pygame.SRCALPHA)
+                    tit.blit(file, (0, 0))
+                    ava.blit(tit, (99 - breast_width, head_height + breast_height))
+                    second_tit = pygame.transform.flip(tit, True, False)
+                    ava.blit(second_tit, (99 + breast_width, head_height + breast_height))
+                except FileNotFoundError:
+                    error_text = "images/avatars/" + body + prompt_2 + correction + ".png не обнаружен"
+                    error_counter = 240
             # file = pygame.image.load("images/avatars/" + body + body_prompt[:8] + "_2.png").convert_alpha()
             # ava.blit(file, (99, head_height + breast_height))
 
@@ -553,13 +566,17 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
             prompt_e += 're'
         file = pygame.image.load("images/avatars/face/" + prompt + ".png").convert_alpha()
         eye_file = pygame.image.load("images/avatars/face/" + prompt_e + ".png").convert_alpha()
-        ava.blit(file, (101, head_height))
-        ava.blit(eye_file, (101, head_height))
+        ava.blit(file, (101 + head_shift, head_height))
+        ava.blit(eye_file, (101 + head_shift, head_height))
         lips_file = pygame.image.load("images/avatars/face/lips.png").convert_alpha()
-        ava.blit(lips_file, (101, head_height))
+        ava.blit(lips_file, (101 + head_shift, head_height))
     else:
-        file = pygame.image.load("images/avatars/" + prompt + ".png").convert_alpha()
-        ava.blit(file, (101, head_height))
+        try:
+            file = pygame.image.load("images/avatars/" + prompt + ".png").convert_alpha()
+            ava.blit(file, (101 + head_shift, head_height))
+        except FileNotFoundError:
+            error_text = "images/avatars/" + prompt + ".png не обнаружен"
+            error_counter = 240
 
     # Волосы
     if subject.gender == 1:
@@ -588,7 +605,7 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
         else:
             prompt += subject.properties['hairstyle']
             file = pygame.image.load("images/avatars/hair/" + prompt + ".png").convert_alpha()
-        ava.blit(file, (101, head_height))
+        ava.blit(file, (101 + head_shift, head_height))
 
     return ava, error_text, error_counter
 

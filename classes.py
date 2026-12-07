@@ -38,7 +38,9 @@ class Person:
         self.genes = []
         self.genes2 = []
         self.implants = []
-        self.properties = {}
+        self.properties = {
+            'hairstyle': 0,
+        }
         self.knowledge_0 = {}
         self.knowledge_1 = []
         self.knowledge_2 = []
