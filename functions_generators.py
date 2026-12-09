@@ -360,12 +360,15 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
         prompt += 'no'
         if phenotype['fat_gene'][1] == 'D5A1':
             head_shift = - 3
+        if phenotype['fat_gene'][1] == 'D5A2':
+            head_height += 10
     elif phenotype['height_gene'][1] == 'D2A1':
         prompt += 'mi'
         head_height = 235
     elif phenotype['height_gene'][1] == 'D2A2':
         prompt += 'sh'
         head_height = 150
+        head_shift = - 3
     elif phenotype['height_gene'][1] == 'D2A3':
         prompt += 'ta'
         head_height = 65
@@ -406,6 +409,8 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
     breast_width = 0
     if phenotype['fat_gene'][1] == 'D5A0':
         prompt += 'no'
+        if phenotype['height_gene'][1] == 'D2A1':
+            breast_width -= 5
     elif phenotype['fat_gene'][1] == 'D5A1':
         prompt += 'tn'
         breast_height += 5
@@ -458,7 +463,7 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
         ava.blit(tit, (99 - breast_width, head_height + breast_height))
         second_tit = pygame.transform.flip(tit, True, False)
         ava.blit(second_tit, (99 + breast_width, head_height + breast_height))
-        if (phenotype['tit_gene'][1] == 'D6A0' or phenotype['tit_gene'][1] == 'D6A2') and phenotype['fat_gene'][1] == 'D5A1':
+        if (phenotype['tit_gene'][1] == 'D6A0' or phenotype['tit_gene'][1] == 'D6A2') and (phenotype['fat_gene'][1] == 'D5A1' or phenotype['height_gene'][1] == 'D2A1'):
             overlap = pygame.Surface((12, 30), pygame.SRCALPHA)
             if phenotype['skin_gene'][1] == 'D4A0':
                 overlap.fill('#E3C0BC')
@@ -486,12 +491,11 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
         file = pygame.image.load("images/avatars/breast/" + prompt_2 + ".png").convert_alpha()
         ava.blit(file, (95, head_height + breast_height + 123))
 
-
     body_prompt = prompt
 
     # Одежда
     if show_mode != 'off':
-        if body_prompt[:6] == 'bofeno' or body_prompt[:6] == 'bofesh' or body_prompt[:6] == 'bofemi' or body_prompt[:6] == 'bofemi' or body_prompt[:6] == 'bofemi' or body_prompt[:6] == 'bofeta' or body_prompt[:6] == 'bofegi':
+        if body_prompt[:6] == 'bofeno' or body_prompt[:6] == 'bofesh' or body_prompt[:6] == 'bofemi' or body_prompt[:6] == 'bofemi' or body_prompt[:6] == 'bofemi' or body_prompt[:6] == 'bofeta' or body_prompt[:6] == 'bofegi' or body_prompt[:6] == 'bomano':
             if subject.school_pos == 1:
                 body = 'body_school/'
             elif subject.caste == 3:
@@ -610,10 +614,10 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
             else:
                 file = pygame.image.load("images/avatars/" + prompt + ".png").convert_alpha()
             eye_file = pygame.image.load("images/avatars/face/" + prompt_e + ".png").convert_alpha()
-            ava.blit(file, (101 + head_shift, head_height))
-            ava.blit(eye_file, (101 + head_shift, head_height))
+            ava.blit(file, (99 + head_shift, head_height))
+            ava.blit(eye_file, (99 + head_shift, head_height))
             lips_file = pygame.image.load("images/avatars/face/malips.png").convert_alpha()
-            ava.blit(lips_file, (101 + head_shift, head_height))
+            ava.blit(lips_file, (99 + head_shift, head_height))
         except FileNotFoundError:
             error_text = "images/avatars/" + prompt + ".png не обнаружен"
             error_counter = 240
@@ -622,7 +626,7 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
     if subject.gender == 1:
         prompt = 'hf'
         prompt += 'fe'
-    elif subject.properties['hairstyle'] == '1':
+    elif subject.properties['hairstyle'] == '1' or subject.properties['hairstyle'] == '2':
         prompt = 'hf'
         prompt += 'ma'
     else:
@@ -641,7 +645,7 @@ def person_ava(person_list, persons_database, images, show_mode, error_text, err
     elif phenotype['hair_gene'][1] == 'D1A4':
         prompt += 're'
     if prompt != '':
-        if subject.gender == 0 and subject.properties['hairstyle'] != '1':
+        if subject.gender == 0 and subject.properties['hairstyle'] != '1' and subject.properties['hairstyle'] != '2':
             prompt += 'st'
             prompt += '1'
             file = pygame.image.load("images/avatars/" + prompt + ".png").convert_alpha()
