@@ -1,13 +1,16 @@
 import ctypes
+import os
 import random
 import sys
 
 import pygame
 
 from functions_interface import interface_display
-from functions_general import controls, display_text, text_plate, shifter, create_button
+from functions_general import controls, display_text, text_plate, shifter, create_button, load_game_state
 from functions_generators import person_generator, person_data, person_ava
+from general_interface import general_interface
 from genes_database import genes_database
+from new_game import new_game
 from persons_database import persons_database
 from planet_database import planet_database
 
@@ -25,123 +28,98 @@ fonts = {
     'text_30': pygame.font.Font('fonts/HIbiny Light.ttf', 30),
     'text_20': pygame.font.Font('fonts/HIbiny Light.ttf', 20),
 }
-lorem_ipsum = ' Lorem ipsum dolor sit amet, consectetur adipiscing elit. @ Mauris vulputate lacus sit amet enim volutpat, ut suscipit arcu interdum. @ Pellentesque congue ligula sit amet diam dignissim suscipit. Vestibulum semper leo eget ex laoreet posuere. Suspendisse nibh dui, ultrices in imperdiet eget, tristique eget dolor.'
-
-planet_info = 'Планета 1 @ @ Гравитация: 1,6 G @ Атмосфера: пригодна для дыхания'
 
 images = {
     'left_corner': pygame.image.load("images/ui/left_corner.png").convert_alpha(),
     'right_corner': pygame.image.load("images/ui/right_corner.png").convert_alpha(),
+    'map_marker': pygame.image.load("images/ui/map_marker.png").convert_alpha(),
     'window_1': pygame.image.load("images/bg/window_1.png").convert_alpha(),
     'planet_green_bg': pygame.image.load("images/bg/planet_green_bg.png").convert_alpha(),
+    'planet_desert_bg': pygame.image.load("images/bg/planet_desert_bg.png").convert_alpha(),
     'planet_green': pygame.image.load("images/bg/planet_green.png").convert_alpha(),
     'planet_desert': pygame.image.load("images/bg/planet_desert.png").convert_alpha(),
     'planet_ice': pygame.image.load("images/bg/planet_ice.png").convert_alpha(),
 }
 
 game_state = {
-    'current_planet': 'Эден',
+    'current_version': 'v.0.0.1',
+    'current_mode': 'main_menu',
+    'current_planet': 'Иден',
     'money': 1000,
+    'current_turn': 0,
     'teachers': [],
     'students': [],
     'agents': [],
+    'error_text': '',
+    'error_counter': 0,
 }
 
 # Инициализация
 alpha = 200
 counter = 0
 noise = 0
-error_text = ''
-error_counter = 0
 ava = ''
-interface_mode = ''
-show_mode = ''
-old_show_mode = ''
-
-persons_database = person_generator(persons_database, 'Иден', 0,0,0,1)
-for p in range(100):
-    chance = random.randint(0,1)
-    if chance == 0:
-        persons_database = person_generator(persons_database, 'Иден', random.randint(1,4), random.randint(12,35))
-    else:
-        persons_database = person_generator(persons_database, 'Саламанка', random.randint(1,4), random.randint(12,35))
-persons_database = person_generator(persons_database, 'Иден', random.randint(0,4), random.randint(18,90), '', '', 1)
-persons_database = person_generator(persons_database, 'Иден', random.randint(0,4), random.randint(18,90), '', '', random.randint(1,2))
-persons_database = person_generator(persons_database, 'Саламанка', random.randint(0,4), random.randint(18,90), '', '', 1)
-persons_database = person_generator(persons_database, 'Саламанка', 0, random.randint(18,90), '', '', random.randint(1,2))
-person_list = 0
-person_list_max = len(persons_database) - 1
-person_list_min = 0
 
 while True:
 
     clock.tick(60)
     fps = int(clock.get_fps())
-    control_click, mouse_wheel, persons_database, error_text, error_counter, ava = controls(persons_database, error_text, error_counter, ava)
+    control_click, mouse_wheel, persons_database, game_state, planet_database, ava, break_ = controls(persons_database, game_state, planet_database, ava)
     counter += 1
     if counter > 60:
         counter = 0
-    if error_counter > 0:
-        error_counter -= 1
+    if game_state['error_counter'] > 0:
+        game_state['error_counter'] -= 1
     else:
-        error_text = ''
+        game_state['error_text'] = ''
     noise = int(counter/10)
-    if mouse_wheel < 0:
-        person_list += 1
-        ava = ''
-    elif mouse_wheel > 0:
-        person_list -= 1
-        ava = ''
-    if person_list < person_list_min:
-        person_list = person_list_max
-    elif person_list > person_list_max:
-        person_list = person_list_min
-
-    person_info = person_data(person_list, persons_database)
-    if old_show_mode != show_mode:
-        ava = ''
-        old_show_mode = show_mode
-    if ava == '':
-        ava, error_text, error_counter = person_ava(person_list, persons_database, images, show_mode, error_text, error_counter)
 
     # Фон
-    surface.blit(images['planet_green_bg'], (0, - 100))
-    surface.blit(images['window_1'], (0, 0))
+    surface.fill('black')
 
     # # Графическое окно
-    # text_plate(surface, 50, 50, 426, 326, '#073C99', '#8ED7FF', alpha)
-    # surface.blit(images['planet_green'], (63, 63))
-    text_plate(surface, images, 30, 50, 320, 620, '#03193F', '#8ED7FF', alpha, noise)
-    if ava != '':
-        surface.blit(ava, (40, 60))
-
-    # Информационное окно
-    text_plate(surface, images, 30, 700, 506, 300, '#03193F', '#8ED7FF', alpha, noise)
-    display_text(person_info, 486, surface, fonts['text_20'], 20, 50, 730, 'white')
-
-    # # Текстовое окно
-    # text_plate(surface, 500, 50, 600, 950, '#E0CFB1', '#9B764D', alpha)
-    # display_text(person_info, 550, surface, fonts['text_20'], 30, 530, 80, 'black')
-    #
-    # # Текстовое окно2
-    # text_plate(surface, 1124, 50, 1000, 800, 'white', 'grey', alpha)
-    # display_text(planet_text, 550, surface, fonts['text_20'], 30, 1154, 80, 'black')
+    text_plate(surface, images, 300, 150, 700, 800, '#03193F', '#8ED7FF', alpha, noise)
+    display_text(game_state['current_version'], 600, surface, fonts['text_20'], 20, 350, 180, 'white')
 
     # Кнопка
-    interface_mode = create_button('Генетика', interface_mode, 'genetics', 355, 50, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-    interface_mode = create_button('Качества', interface_mode, 'traits', 355, 115, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-    interface_mode = create_button('Знания', interface_mode, 'knowledge', 355, 180, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-    interface_mode = create_button('Импланты', interface_mode, 'implants', 355, 245, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-    interface_mode = create_button('Отношения', interface_mode, 'relations', 355, 310, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Новая игра', game_state['current_mode'], 'new_game', 1300, 350, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Продолжить', game_state['current_mode'], 'quick_load', 1300, 395, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Загрузить', game_state['current_mode'], 'save_load', 1300, 440, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Справка', game_state['current_mode'], 'help', 1300, 485, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Выход', game_state['current_mode'], 'quit', 1300, 530, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
 
-    show_mode = create_button('Костюм', show_mode, 'off', 355, 610, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-
-    interface_display(interface_mode, fonts, surface, images, noise, counter, person_list, genes_database, persons_database)
+    # Действия
+    if game_state['current_mode'] == 'new_game':
+        persons_database, game_state, planet_database = new_game(persons_database, game_state, planet_database)
+    elif game_state['current_mode'] == 'general_interface':
+        persons_database, game_state, planet_database = general_interface(surface, screen, game_state, images, fonts, persons_database, planet_database)
+    elif game_state['current_mode'] == 'quick_load':
+        if os.path.isfile('savegame/quicksave.sav'):
+            del persons_database
+            del game_state
+            del planet_database
+            persons_database, game_state, planet_database = load_game_state('savegame/quicksave.sav')
+            game_state['error_text'] = 'Игра загружена'
+            game_state['error_counter'] = 240
+            ava = ''
+        else:
+            game_state['current_mode'] = ''
+    elif game_state['current_mode'] == 'save_load':
+        game_state['error_text'] = 'Функция не реализована'
+        game_state['error_counter'] = 240
+        game_state['current_mode'] = ''
+    elif game_state['current_mode'] == 'help':
+        game_state['error_text'] = 'Функция не реализована'
+        game_state['error_counter'] = 240
+        game_state['current_mode'] = ''
+    elif game_state['current_mode'] == 'quit':
+        pygame.quit()
+        sys.exit()
 
     # Сообщение об ошибке
-    if error_text != '':
+    if game_state['error_text'] != '':
         text_plate(surface, images, 760, 480, 400, 62, '#992300', '#8ED7FF', alpha, noise)
-        display_text(error_text, 400, surface, fonts['text_20'], 20, 780, 500, 'white')
+        display_text(game_state['error_text'], 400, surface, fonts['text_20'], 20, 780, 500, 'white')
 
     surface.blit(fonts['text_20'].render('FPS:' + str(fps), True, 'white'), (10, 1050))
     screen.blit(surface, (0, 0))

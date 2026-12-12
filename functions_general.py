@@ -6,10 +6,11 @@ import pygame
 from pygame.locals import MOUSEWHEEL
 
 
-def controls(persons_database, error_text, error_counter, ava):
+def controls(persons_database, game_state, planet_database, ava):
     pressed = pygame.key.get_pressed()
     control_click = pygame.mouse.get_pressed()[0]
     mouse_wheel = 0
+    break_ = False
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -21,21 +22,24 @@ def controls(persons_database, error_text, error_counter, ava):
         elif event.type == MOUSEWHEEL:
             mouse_wheel = event.y
         elif pressed[pygame.K_F5]:
-            save_game_state(persons_database, 'savegame/quicksave.sav')
-            error_text = 'Игра сохранена'
-            error_counter = 240
+            save_game_state(persons_database, game_state, planet_database, 'savegame/quicksave.sav')
+            game_state['error_text'] = 'Игра сохранена'
+            game_state['error_counter'] = 240
         elif pressed[pygame.K_F8]:
             if os.path.isfile('savegame/quicksave.sav'):
                 del persons_database
-                persons_database = load_game_state('savegame/quicksave.sav')
-                error_text = 'Игра загружена'
-                error_counter = 240
+                del game_state
+                del planet_database
+                persons_database, game_state, planet_database = load_game_state('savegame/quicksave.sav')
+                game_state['error_text'] = 'Игра загружена'
+                game_state['error_counter'] = 240
                 ava = ''
-    return control_click, mouse_wheel, persons_database, error_text, error_counter, ava
+                break_ = True
+    return control_click, mouse_wheel, persons_database, game_state, planet_database, ava, break_
 
 
-def save_game_state(persons_database, file_name):
-    game_save = [persons_database,]
+def save_game_state(persons_database, game_state, planet_database, file_name):
+    game_save = [persons_database, game_state, planet_database]
     try:
         with open(file_name, 'wb') as file:
             pickle.dump(game_save, file)
@@ -48,7 +52,9 @@ def load_game_state(file_name):
         with open(file_name, 'rb') as file:
             game_save = pickle.load(file)
             persons_database = game_save[0]
-            return persons_database
+            game_state = game_save[1]
+            planet_database = game_save[2]
+            return persons_database, game_state, planet_database
     except (IOError, pickle.UnpicklingError):
         print("Error: Unable to load game state.")
 
@@ -98,11 +104,14 @@ def display_text(input_text, width, surface, text_font, font_size, x, y, color, 
     for t in result_text:
         if t[:1] == ' ':
             t = t[1:]
+        # txt_surface = (text_font.render(t, True, 'black'), (0, 0))
         if centered:
-            txt_shift = int((width - text_font.size(t)[0])/2)
+            # rect = txt_surface.get_rect()
+            # txt_shift = int(width - (rect.width/2))
+            txt_shift = int((width - (text_font.size(t)[0])/2))
         else:
             txt_shift = 0
-        surface.blit(text_font.render(t, True, 'black'), (x + 1 - txt_shift, (y + 1 + i * font_size)))
+        surface.blit(text_font.render(t, True, 'black'), (x - txt_shift, (y + i * font_size)))
         surface.blit(text_font.render(t, True, color), (x - txt_shift, (y + i * font_size)))
         i += 1
     return upper

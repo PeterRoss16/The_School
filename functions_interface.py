@@ -6,9 +6,11 @@ from functions_general import text_plate, display_text
 from knowledge_database import knowledge_database, knowledge_caste_allowance
 
 
-def interface_display(interface_mode, fonts, surface, images, noise, counter, person_list, genes_database, persons_database):
+def interface_display(interface_mode, fonts, surface, images, noise, counter, person_list, genes_database, persons_database, game_state):
 
     helper_screen = pygame.Surface((1920, 1080), pygame.SRCALPHA)
+
+    print(interface_mode)
 
     if interface_mode == 'genetics':
         color_palette = [
