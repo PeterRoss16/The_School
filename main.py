@@ -158,6 +158,7 @@ while True:
     display_text(game_state['current_version'], 600, surface, fonts['text_20'], 20, 350, 180, 'white')
 
     # Кнопка
+    game_state['current_mode'] = create_button('Сменить планету', game_state['current_mode'], 'new_planet', 1480, 50, 320, 40, fonts['text_30'], surface, control_click, color='#808080', color_line='#8ED7FF', alpha=150)
     game_state['current_mode'] = create_button('Новая игра', game_state['current_mode'], 'new_game', 1300, 350, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
     game_state['current_mode'] = create_button('Продолжить', game_state['current_mode'], 'quick_load', 1300, 395, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
     game_state['current_mode'] = create_button('Загрузить', game_state['current_mode'], 'save_load', 1300, 440, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
@@ -196,6 +197,14 @@ while True:
     elif game_state['current_mode'] == 'quit':
         pygame.quit()
         sys.exit()
+    elif game_state['current_mode'] == 'new_planet':
+        old_chance = chance
+        while True:
+            chance = random.randint(0, 3)
+            if chance != old_chance:
+                break
+        game_state['current_planet'] = start_planet[chance]
+        game_state['current_mode'] = ''
 
     # Сообщение об ошибке
     if game_state['error_text'] != '':
