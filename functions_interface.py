@@ -22,6 +22,7 @@ def interface_display(interface_mode, fonts, surface, images, noise, counter, pe
             '#007F7F',
             '#004A7F',
         ]
+        # 03193F
         # 003500
         text_plate(surface, images, 600, 20, 720, 1002, '#003500', '#8ED7FF', 150, noise)
         line_v = pygame.Surface((2, 950))

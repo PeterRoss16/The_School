@@ -37,21 +37,16 @@ images = {
     'left_flier_light': pygame.image.load("images/ui/left_flier_light.png").convert_alpha(),
     'right_flier': pygame.image.load("images/ui/right_flier.png").convert_alpha(),
     'right_flier_light': pygame.image.load("images/ui/right_flier_light.png").convert_alpha(),
-    'eden1': pygame.image.load("images/ui/eden1.png").convert_alpha(),
-    # 'eden2': pygame.image.load("images/ui/eden2.png").convert_alpha(),
-    # 'eden3': pygame.image.load("images/ui/eden3.png").convert_alpha(),
-    # 'eden4': pygame.image.load("images/ui/eden4.png").convert_alpha(),
-    'hadesII': pygame.image.load("images/ui/hadesII.png").convert_alpha(),
-    'capriVI': pygame.image.load("images/ui/capriVI.png").convert_alpha(),
-    'salam': pygame.image.load("images/ui/salam.png").convert_alpha(),
     'window_1': pygame.image.load("images/bg/window_1.png").convert_alpha(),
     'planet_green_bg': pygame.image.load("images/bg/planet_green_bg.png").convert_alpha(),
     'planet_desert_bg': pygame.image.load("images/bg/planet_desert_bg.png").convert_alpha(),
     'planet_ice_bg': pygame.image.load("images/bg/planet_ice_bg.png").convert_alpha(),
     'planet_industrial_bg': pygame.image.load("images/bg/planet_industrial_bg.png").convert_alpha(),
-    'planet_green': pygame.image.load("images/bg/planet_green.png").convert_alpha(),
-    'planet_desert': pygame.image.load("images/bg/planet_desert.png").convert_alpha(),
-    'planet_ice': pygame.image.load("images/bg/planet_ice.png").convert_alpha(),
+    'planet_jungle_bg': pygame.image.load("images/bg/planet_jungle_bg.png").convert_alpha(),
+    'planet_acid_bg': pygame.image.load("images/bg/planet_acid_bg.png").convert_alpha(),
+    'planet_primordial_bg': pygame.image.load("images/bg/planet_primordial_bg.png").convert_alpha(),
+    'planet_volcano_bg': pygame.image.load("images/bg/planet_volcano_bg.png").convert_alpha(),
+    'planet_gas_bg': pygame.image.load("images/bg/planet_gas_bg.png").convert_alpha(),
 }
 
 game_state = {
@@ -72,8 +67,13 @@ start_planet = (
     'Саламанка',
     'Гадес II',
     'Капри VI',
+    'Хараппа',
+    'Иштар III',
+    'Колыбель',
+    'Огун V',
+    'Кронос I'
 )
-chance = random.randint(0, 3)
+chance = random.randint(0, len(start_planet) - 1)
 game_state['current_planet'] = start_planet[chance]
 
 # Инициализация
@@ -120,6 +120,16 @@ while True:
         surface.blit(images['planet_ice_bg'], (0, 0))
     elif game_state['current_planet'] == 'Капри VI':
         surface.blit(images['planet_industrial_bg'], (0, 0))
+    elif game_state['current_planet'] == 'Хараппа':
+        surface.blit(images['planet_jungle_bg'], (0, 0))
+    elif game_state['current_planet'] == 'Иштар III':
+        surface.blit(images['planet_acid_bg'], (0, 0))
+    elif game_state['current_planet'] == 'Колыбель':
+        surface.blit(images['planet_primordial_bg'], (0, 0))
+    elif game_state['current_planet'] == 'Огун V':
+        surface.blit(images['planet_volcano_bg'], (0, 0))
+    elif game_state['current_planet'] == 'Кронос I':
+        surface.blit(images['planet_gas_bg'], (0, 0))
 
     # Флаеры
     for lf in left_fliers:
@@ -199,10 +209,9 @@ while True:
         sys.exit()
     elif game_state['current_mode'] == 'new_planet':
         old_chance = chance
-        while True:
-            chance = random.randint(0, 3)
-            if chance != old_chance:
-                break
+        chance += 1
+        if chance == len(start_planet):
+            chance = 0
         game_state['current_planet'] = start_planet[chance]
         game_state['current_mode'] = ''
 
