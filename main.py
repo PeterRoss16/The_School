@@ -33,16 +33,29 @@ images = {
     'left_corner': pygame.image.load("images/ui/left_corner.png").convert_alpha(),
     'right_corner': pygame.image.load("images/ui/right_corner.png").convert_alpha(),
     'map_marker': pygame.image.load("images/ui/map_marker.png").convert_alpha(),
+    'left_flier': pygame.image.load("images/ui/left_flier.png").convert_alpha(),
+    'left_flier_light': pygame.image.load("images/ui/left_flier_light.png").convert_alpha(),
+    'right_flier': pygame.image.load("images/ui/right_flier.png").convert_alpha(),
+    'right_flier_light': pygame.image.load("images/ui/right_flier_light.png").convert_alpha(),
+    'eden1': pygame.image.load("images/ui/eden1.png").convert_alpha(),
+    # 'eden2': pygame.image.load("images/ui/eden2.png").convert_alpha(),
+    # 'eden3': pygame.image.load("images/ui/eden3.png").convert_alpha(),
+    # 'eden4': pygame.image.load("images/ui/eden4.png").convert_alpha(),
+    'hadesII': pygame.image.load("images/ui/hadesII.png").convert_alpha(),
+    'capriVI': pygame.image.load("images/ui/capriVI.png").convert_alpha(),
+    'salam': pygame.image.load("images/ui/salam.png").convert_alpha(),
     'window_1': pygame.image.load("images/bg/window_1.png").convert_alpha(),
     'planet_green_bg': pygame.image.load("images/bg/planet_green_bg.png").convert_alpha(),
     'planet_desert_bg': pygame.image.load("images/bg/planet_desert_bg.png").convert_alpha(),
+    'planet_ice_bg': pygame.image.load("images/bg/planet_ice_bg.png").convert_alpha(),
+    'planet_industrial_bg': pygame.image.load("images/bg/planet_industrial_bg.png").convert_alpha(),
     'planet_green': pygame.image.load("images/bg/planet_green.png").convert_alpha(),
     'planet_desert': pygame.image.load("images/bg/planet_desert.png").convert_alpha(),
     'planet_ice': pygame.image.load("images/bg/planet_ice.png").convert_alpha(),
 }
 
 game_state = {
-    'current_version': 'v.0.0.1',
+    'current_version': 'v.0.0.2 13.12.2026',
     'current_mode': 'main_menu',
     'current_planet': 'Иден',
     'money': 1000,
@@ -54,11 +67,35 @@ game_state = {
     'error_counter': 0,
 }
 
+start_planet = (
+    'Иден',
+    'Саламанка',
+    'Гадес II',
+    'Капри VI',
+)
+chance = random.randint(0, 3)
+game_state['current_planet'] = start_planet[chance]
+
 # Инициализация
 alpha = 200
 counter = 0
 noise = 0
 ava = ''
+
+left_fliers = {
+    1: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.66, 0.85)],
+    2: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.66, 0.85)],
+    3: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.66, 0.85)],
+    4: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.66, 0.85)],
+    5: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.66, 0.85)],
+}
+right_fliers = {
+    1: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.85, 1.25)],
+    2: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.85, 1.25)],
+    3: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.85, 1.25)],
+    4: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.85, 1.25)],
+    5: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.85, 1.25)],
+}
 
 while True:
 
@@ -75,7 +112,46 @@ while True:
     noise = int(counter/10)
 
     # Фон
-    surface.fill('black')
+    if game_state['current_planet'] == 'Иден':
+        surface.blit(images['planet_green_bg'], (0, 0))
+    elif game_state['current_planet'] == 'Саламанка':
+        surface.blit(images['planet_desert_bg'], (0, 0))
+    elif game_state['current_planet'] == 'Гадес II':
+        surface.blit(images['planet_ice_bg'], (0, 0))
+    elif game_state['current_planet'] == 'Капри VI':
+        surface.blit(images['planet_industrial_bg'], (0, 0))
+
+    # Флаеры
+    for lf in left_fliers:
+        if left_fliers[lf][3] > 0:
+            left_fliers[lf][3] -= 1
+        else:
+            if left_fliers[lf][0] > - 20:
+                surface.blit(images['left_flier'], (left_fliers[lf][0], left_fliers[lf][1]))
+                left_fliers[lf][2] += 1
+                if left_fliers[lf][2] >= 60:
+                    left_fliers[lf][2] = 0
+                if left_fliers[lf][2] > 20:
+                    surface.blit(images['left_flier_light'], (int(left_fliers[lf][0]), left_fliers[lf][1]))
+                left_fliers[lf][0] -= left_fliers[lf][4]
+            else:
+                left_fliers[lf][3] = random.randint(0,120)
+                left_fliers[lf][0] = 1920
+    for rf in right_fliers:
+        if right_fliers[rf][3] > 0:
+            right_fliers[rf][3] -= 1
+        else:
+            if right_fliers[rf][0] < 1920:
+                surface.blit(images['right_flier'], (right_fliers[rf][0], right_fliers[rf][1]))
+                right_fliers[rf][2] += 1
+                if right_fliers[rf][2] >= 60:
+                    right_fliers[rf][2] = 0
+                if right_fliers[rf][2] > 20:
+                    surface.blit(images['right_flier_light'], (int(right_fliers[rf][0]), right_fliers[rf][1]))
+                right_fliers[rf][0] += right_fliers[rf][4]
+            else:
+                right_fliers[rf][3] = random.randint(0,120)
+                right_fliers[rf][0] = - 25
 
     # # Графическое окно
     text_plate(surface, images, 300, 150, 700, 800, '#03193F', '#8ED7FF', alpha, noise)
@@ -85,8 +161,9 @@ while True:
     game_state['current_mode'] = create_button('Новая игра', game_state['current_mode'], 'new_game', 1300, 350, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
     game_state['current_mode'] = create_button('Продолжить', game_state['current_mode'], 'quick_load', 1300, 395, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
     game_state['current_mode'] = create_button('Загрузить', game_state['current_mode'], 'save_load', 1300, 440, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-    game_state['current_mode'] = create_button('Справка', game_state['current_mode'], 'help', 1300, 485, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-    game_state['current_mode'] = create_button('Выход', game_state['current_mode'], 'quit', 1300, 530, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Настройки', game_state['current_mode'], 'setting', 1300, 485, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Справка', game_state['current_mode'], 'help', 1300, 530, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Выход', game_state['current_mode'], 'quit', 1300, 575, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
 
     # Действия
     if game_state['current_mode'] == 'new_game':
@@ -105,6 +182,10 @@ while True:
         else:
             game_state['current_mode'] = ''
     elif game_state['current_mode'] == 'save_load':
+        game_state['error_text'] = 'Функция не реализована'
+        game_state['error_counter'] = 240
+        game_state['current_mode'] = ''
+    elif game_state['current_mode'] == 'setting':
         game_state['error_text'] = 'Функция не реализована'
         game_state['error_counter'] = 240
         game_state['current_mode'] = ''

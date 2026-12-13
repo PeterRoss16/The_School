@@ -35,6 +35,31 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
 
     iden_hbox = pygame.Rect(1180, 380, 40, 40)
     salm_hbox = pygame.Rect(600, 530, 40, 40)
+    hades_hbox = pygame.Rect(680, 700, 40, 40)
+    capri_hbox = pygame.Rect(1360, 670, 40, 40)
+    planets = {
+        'Иден': [images['eden1'], (1180, 380), 1185, 425, 'Планета Иден (Дом Ариано)', iden_hbox],
+        'Саламанка': [images['salam'], (600, 530), 580, 555, 'Планета Саламанка (Дом Хризолит)', salm_hbox],
+        'Гадес II': [images['hadesII'], (680, 700), 670, 745, 'Планета Гадес II', hades_hbox],
+        'Капри VI': [images['capriVI'], (1365, 670), 1355, 705, 'Планета Капри VI', capri_hbox],
+    }
+
+    # Флаеры
+    left_fliers = {
+        1: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.66, 0.85)],
+        2: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.66, 0.85)],
+        3: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.66, 0.85)],
+        4: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.66, 0.85)],
+        5: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.66, 0.85)],
+    }
+    right_fliers = {
+        1: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.85, 1.25)],
+        2: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.85, 1.25)],
+        3: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.85, 1.25)],
+        4: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.85, 1.25)],
+        5: [random.randint(0, 1920), random.randint(400, 530), random.randint(0, 60), 0, random.uniform(0.85, 1.25)],
+    }
+
 
     while True:
 
@@ -76,6 +101,42 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
             surface.blit(images['planet_green_bg'], (0, - 100))
         elif game_state['current_planet'] == 'Саламанка':
             surface.blit(images['planet_desert_bg'], (0, - 100))
+        elif game_state['current_planet'] == 'Гадес II':
+            surface.blit(images['planet_ice_bg'], (0, - 100))
+        elif game_state['current_planet'] == 'Капри VI':
+            surface.blit(images['planet_industrial_bg'], (0, - 100))
+
+        # Флаеры
+        for lf in left_fliers:
+            if left_fliers[lf][3] > 0:
+                left_fliers[lf][3] -= 1
+            else:
+                if left_fliers[lf][0] > - 20:
+                    surface.blit(images['left_flier'], (left_fliers[lf][0], left_fliers[lf][1]))
+                    left_fliers[lf][2] += 1
+                    if left_fliers[lf][2] >= 60:
+                        left_fliers[lf][2] = 0
+                    if left_fliers[lf][2] > 20:
+                        surface.blit(images['left_flier_light'], (int(left_fliers[lf][0]), left_fliers[lf][1]))
+                    left_fliers[lf][0] -= left_fliers[lf][4]
+                else:
+                    left_fliers[lf][3] = random.randint(0,120)
+                    left_fliers[lf][0] = 1920
+        for rf in right_fliers:
+            if right_fliers[rf][3] > 0:
+                right_fliers[rf][3] -= 1
+            else:
+                if right_fliers[rf][0] < 1920:
+                    surface.blit(images['right_flier'], (right_fliers[rf][0], right_fliers[rf][1]))
+                    right_fliers[rf][2] += 1
+                    if right_fliers[rf][2] >= 60:
+                        right_fliers[rf][2] = 0
+                    if right_fliers[rf][2] > 20:
+                        surface.blit(images['right_flier_light'], (int(right_fliers[rf][0]), right_fliers[rf][1]))
+                    right_fliers[rf][0] += right_fliers[rf][4]
+                else:
+                    right_fliers[rf][3] = random.randint(0,120)
+                    right_fliers[rf][0] = - 25
 
         surface.blit(images['window_1'], (0, 0))
 
@@ -86,35 +147,48 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
             count = abs(int(counter / 1.5) - 20)
             scaled = pygame.transform.scale(marker_surf, (count, 40))
             text_plate(surface, images, 230, 50, 1400, 800, '#161616', '#8ED7FF', alpha, noise)
-            pygame.draw.circle(surface, '#2C8228', (1200, 400), 20)
-            display_text('Иден', 50, surface, fonts['text_20'], 20, 1185, 425, 'white')
-            pygame.draw.circle(surface, '#BC4B00', (620, 550), 15)
-            display_text('Саламанка', 50, surface, fonts['text_20'], 20, 580, 555, 'white')
+            for p in planets:
+                surface.blit(planets[p][0], planets[p][1])
+                display_text(p, 70, surface, fonts['text_20'], 20, planets[p][2], planets[p][3], 'white')
+                if game_state['current_planet'] == p:
+                    surface.blit(scaled, (planets[p][1][0] + 20 - int(count/2), planets[p][1][1] - 45))
+                if planets[p][5].collidepoint(pygame.mouse.get_pos()):
+                    helper_screen.blit(helper_plate, (pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1] - 40))
+                    display_text(planets[p][4], 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] - 30, 'white')
+                    if game_state['current_planet'] != p:
+                        display_text('ОТПРАВИТЬСЯ', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] + 5, 'white')
+                    else:
+                        display_text('Вы находитесь здесь', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] + 5, 'white')
+
+            # surface.blit(images['eden1'], (1180,380))
+            # display_text('Иден', 50, surface, fonts['text_20'], 20, 1185, 425, 'white')
+            # pygame.draw.circle(surface, '#BC4B00', (620, 550), 15)
+            # display_text('Саламанка', 50, surface, fonts['text_20'], 20, 580, 555, 'white')
             pygame.draw.circle(surface, 'grey', (550, 320), 25)
             pygame.draw.circle(surface, 'grey', (460, 620), 25)
-            pygame.draw.circle(surface, 'grey', (700, 720), 20)
+            # # pygame.draw.circle(surface, 'white', (700, 720), 20)
             pygame.draw.circle(surface, 'grey', (1300, 220), 15)
             pygame.draw.circle(surface, 'grey', (970, 250), 15)
-            pygame.draw.circle(surface, 'grey', (1385, 690), 25)
+            # # pygame.draw.circle(surface, '#4800FF', (1385, 690), 25)
             pygame.draw.circle(surface, 'grey', (1020, 600), 20)
-            if iden_hbox.collidepoint(pygame.mouse.get_pos()):
-                helper_screen.blit(helper_plate, (pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1] - 40))
-                display_text('Планета Иден (Дом Ариано)', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] - 30, 'white')
-                if game_state['current_planet'] != 'Иден':
-                    display_text('ОТПРАВИТЬСЯ', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] + 5, 'white')
-                else:
-                    display_text('Вы находитесь здесь', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] + 5, 'white')
-            elif salm_hbox.collidepoint(pygame.mouse.get_pos()):
-                helper_screen.blit(helper_plate, (pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1] - 40))
-                display_text('Планета Саламанка (Дом Хризолит)', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] - 30, 'white')
-                if game_state['current_planet'] != 'Саламанка':
-                    display_text('ОТПРАВИТЬСЯ', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] + 5, 'white')
-                else:
-                    display_text('Вы находитесь здесь', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] + 5, 'white')
-            if game_state['current_planet'] == 'Иден':
-                surface.blit(scaled, (1200 - int(count/2), 335))
-            elif game_state['current_planet'] == 'Саламанка':
-                surface.blit(scaled, (620 - int(count/2), 485))
+            # if iden_hbox.collidepoint(pygame.mouse.get_pos()):
+            #     helper_screen.blit(helper_plate, (pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1] - 40))
+            #     display_text('Планета Иден (Дом Ариано)', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] - 30, 'white')
+            #     if game_state['current_planet'] != 'Иден':
+            #         display_text('ОТПРАВИТЬСЯ', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] + 5, 'white')
+            #     else:
+            #         display_text('Вы находитесь здесь', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] + 5, 'white')
+            # elif salm_hbox.collidepoint(pygame.mouse.get_pos()):
+            #     helper_screen.blit(helper_plate, (pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1] - 40))
+            #     display_text('Планета Саламанка (Дом Хризолит)', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] - 30, 'white')
+            #     if game_state['current_planet'] != 'Саламанка':
+            #         display_text('ОТПРАВИТЬСЯ', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] + 5, 'white')
+            #     else:
+            #         display_text('Вы находитесь здесь', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] + 5, 'white')
+            # if game_state['current_planet'] == 'Иден':
+            #     surface.blit(scaled, (1200 - int(count/2), 335))
+            # elif game_state['current_planet'] == 'Саламанка':
+            #     surface.blit(scaled, (620 - int(count/2), 485))
 
 
         elif interface_mode == 'tsting':
@@ -147,6 +221,16 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
             elif salm_hbox.collidepoint(pygame.mouse.get_pos()) and control_click:
                 if game_state['current_planet'] != 'Саламанка':
                     game_state['current_planet'] = 'Саламанка'
+                    game_state['current_turn'] += 1
+                    break_ = True
+            elif hades_hbox.collidepoint(pygame.mouse.get_pos()) and control_click:
+                if game_state['current_planet'] != 'Гадес II':
+                    game_state['current_planet'] = 'Гадес II'
+                    game_state['current_turn'] += 1
+                    break_ = True
+            elif capri_hbox.collidepoint(pygame.mouse.get_pos()) and control_click:
+                if game_state['current_planet'] != 'Капри VI':
+                    game_state['current_planet'] = 'Капри VI'
                     game_state['current_turn'] += 1
                     break_ = True
 
