@@ -164,11 +164,12 @@ while True:
                 right_fliers[rf][0] = - 25
 
     # # Графическое окно
-    text_plate(surface, images, 300, 150, 700, 800, '#03193F', '#8ED7FF', alpha, noise)
-    display_text(game_state['current_version'], 600, surface, fonts['text_20'], 20, 350, 180, 'white')
+    text_plate(surface, images, 1480, 20, 320, 50, '#03193F', '#8ED7FF', alpha, noise)
+    display_text('Планета ' + game_state['current_planet'], 400, surface, fonts['text_30'], 230, 1552, 32, 'black')
+    display_text('Планета ' + game_state['current_planet'], 400, surface, fonts['text_30'], 230, 1550, 30, 'white')
 
     # Кнопка
-    game_state['current_mode'] = create_button('Сменить планету', game_state['current_mode'], 'new_planet', 1480, 50, 320, 40, fonts['text_30'], surface, control_click, color='#808080', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Сменить планету', game_state['current_mode'], 'new_planet', 1480, 75, 320, 40, fonts['text_30'], surface, control_click, color='#808080', color_line='#8ED7FF', alpha=150)
     game_state['current_mode'] = create_button('Новая игра', game_state['current_mode'], 'new_game', 1300, 350, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
     game_state['current_mode'] = create_button('Продолжить', game_state['current_mode'], 'quick_load', 1300, 395, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
     game_state['current_mode'] = create_button('Загрузить', game_state['current_mode'], 'save_load', 1300, 440, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
@@ -201,9 +202,8 @@ while True:
         game_state['error_counter'] = 240
         game_state['current_mode'] = ''
     elif game_state['current_mode'] == 'help':
-        game_state['error_text'] = 'Функция не реализована'
-        game_state['error_counter'] = 240
-        game_state['current_mode'] = ''
+        text_plate(surface, images, 300, 150, 700, 800, '#03193F', '#8ED7FF', alpha, noise)
+        display_text(game_state['current_version'], 600, surface, fonts['text_20'], 20, 350, 180, 'white')
     elif game_state['current_mode'] == 'quit':
         pygame.quit()
         sys.exit()
