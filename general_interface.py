@@ -44,33 +44,20 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
     ogun_hbox = pygame.Rect(1280, 200, 40, 40)
     kronos_hbox = pygame.Rect(1000, 580, 40, 40)
     planets = {
-        'Иден': ['', (1180, 380), 1185, 425, 'Планета Иден (Дом Ариано)', iden_hbox],
-        'Саламанка': ['', (600, 530), 580, 555, 'Планета Саламанка (Дом Хризолит)', salm_hbox],
-        'Гадес II': ['', (680, 700), 670, 745, 'Планета Гадес II', hades_hbox],
-        'Капри VI': ['', (1360, 670), 1355, 715, 'Планета Капри VI', capri_hbox],
-        'Хараппа': ['', (460, 620), 450, 665, 'Планета Хараппа ', harappa_hbox],
-        'Иштар III': ['', (970, 250), 960, 285, 'Планета Иштар ', istar_hbox],
-        'Колыбель': ['', (530, 300), 520, 355, 'Планета Колыбель ', cradle_hbox],
-        'Огун V': ['', (1280, 200), 1280, 245, 'Планета Огун V ', ogun_hbox],
-        'Кронос I': ['', (1000, 580), 990, 625, 'Планета Кронос I ', kronos_hbox],
+        'Иден': [[], (1180, 380), 1185, 425, 'Планета Иден (Дом Ариано)', iden_hbox, 0, 'eden'],
+        'Саламанка': [[], (600, 530), 580, 555, 'Планета Саламанка (Дом Хризолит)', salm_hbox, 0, 'salam'],
+        'Гадес II': [[], (680, 700), 670, 745, 'Планета Гадес II', hades_hbox, 0, 'hades'],
+        'Капри VI': [[], (1360, 670), 1355, 715, 'Планета Капри VI', capri_hbox, 0, 'capri'],
+        'Хараппа': [[], (460, 620), 450, 665, 'Планета Хараппа ', harappa_hbox, 0, 'hara'],
+        'Иштар III': [[], (970, 250), 960, 295, 'Планета Иштар ', istar_hbox, 0, 'istar'],
+        'Колыбель': [[], (530, 300), 520, 355, 'Планета Колыбель ', cradle_hbox, 0, 'cradle'],
+        'Огун V': [[], (1280, 200), 1280, 245, 'Планета Огун V ', ogun_hbox, 0, 'ogun'],
+        'Кронос I': [[], (1000, 580), 990, 625, 'Планета Кронос I ', kronos_hbox, 0, 'kronos'],
     }
 
-    eden_rotation = []
-    for n in range(1,40):
-        eden_rotation.append(pygame.image.load("images/ui/eden_rotation/eden" + str(n) + ".png").convert_alpha())
-    eden_phase = 0
-    salam_rotation = []
-    for n in range(1,40):
-        salam_rotation.append(pygame.image.load("images/ui/salam_rotation/salam" + str(n) + ".png").convert_alpha())
-    salam_phase = 0
-    hades_rotation = []
-    for n in range(1,40):
-        hades_rotation.append(pygame.image.load("images/ui/hades_rotation/hades" + str(n) + ".png").convert_alpha())
-    hades_phase = 0
-    capri_rotation = []
-    for n in range(1,41):
-        capri_rotation.append(pygame.image.load("images/ui/capri_rotation/capri" + str(n) + ".png").convert_alpha())
-    capri_phase = 0
+    for p in planets:
+        for n in range(1,41):
+            planets[p][0].append(pygame.image.load("images/ui/" + planets[p][7] + "_rotation/" + planets[p][7] + str(n) + ".png").convert_alpha())
 
     # Флаеры
     left_fliers = {
@@ -117,19 +104,19 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
             local_mode = ''
             old_interface_mode = interface_mode
         if counter/5 == int(counter/5):
-            eden_phase += 1
-            hades_phase += 1
-            if eden_phase == 39:
-                eden_phase = 0
-            if hades_phase == 39:
-                hades_phase = 0
+            planets['Иден'][6] += 1
+            planets['Гадес II'][6] += 1
+            planets['Иштар III'][6] += 1
+            planets['Хараппа'][6] += 1
+            planets['Огун V'][6] += 1
         if counter/7 == int(counter/7):
-            salam_phase += 1
-            capri_phase += 1
-            if salam_phase == 39:
-                salam_phase = 0
-            if capri_phase == 40:
-                capri_phase = 0
+            planets['Саламанка'][6] += 1
+            planets['Капри VI'][6] += 1
+            planets['Кронос I'][6] += 1
+            planets['Колыбель'][6] += 1
+        for p in planets:
+            if planets[p][6] == 40:
+                planets[p][6] = 0
 
         person_info = person_data(person_list, persons_database)
         if old_show_mode != show_mode:
@@ -139,24 +126,7 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
             ava, error_text, error_counter = person_ava(person_list, persons_database, images, show_mode, game_state['error_text'], game_state['error_counter'])
 
         # Фон
-        if game_state['current_planet'] == 'Иден':
-            surface.blit(images['planet_green_bg'], (0, 0))
-        elif game_state['current_planet'] == 'Саламанка':
-            surface.blit(images['planet_desert_bg'], (0, 0))
-        elif game_state['current_planet'] == 'Гадес II':
-            surface.blit(images['planet_ice_bg'], (0, 0))
-        elif game_state['current_planet'] == 'Капри VI':
-            surface.blit(images['planet_industrial_bg'], (0, 0))
-        elif game_state['current_planet'] == 'Хараппа':
-            surface.blit(images['planet_jungle_bg'], (0, 0))
-        elif game_state['current_planet'] == 'Иштар III':
-            surface.blit(images['planet_acid_bg'], (0, 0))
-        elif game_state['current_planet'] == 'Колыбель':
-            surface.blit(images['planet_primordial_bg'], (0, 0))
-        elif game_state['current_planet'] == 'Огун V':
-            surface.blit(images['planet_volcano_bg'], (0, 0))
-        elif game_state['current_planet'] == 'Кронос I':
-            surface.blit(images['planet_gas_bg'], (0, 0))
+        surface.blit(images[game_state['current_planet']], (0, 0))
 
         # Флаеры
         for lf in left_fliers:
@@ -200,16 +170,8 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
             scaled = pygame.transform.scale(marker_surf, (count, 40))
             text_plate(surface, images, 230, 50, 1400, 800, '#161616', '#8ED7FF', alpha, noise)
             for p in planets:
-                if p == 'Иден':
-                    surface.blit(eden_rotation[eden_phase], planets[p][1])
-                elif p == 'Саламанка':
-                    surface.blit(salam_rotation[salam_phase], planets[p][1])
-                elif p == 'Гадес II':
-                    surface.blit(hades_rotation[hades_phase], planets[p][1])
-                elif p == 'Капри VI':
-                    surface.blit(capri_rotation[capri_phase], planets[p][1])
-                # else:
-                #     surface.blit(planets[p][0], planets[p][1])
+                surface.blit(planets[p][0][planets[p][6]], planets[p][1])
+                surface.blit(images['planet_shade'], planets[p][1])
                 display_text(p, 70, surface, fonts['text_20'], 20, planets[p][2], planets[p][3], 'white')
                 if game_state['current_planet'] == p:
                     surface.blit(scaled, (planets[p][1][0] + 20 - int(count/2), planets[p][1][1] - 45))
@@ -220,12 +182,6 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
                         display_text('ОТПРАВИТЬСЯ', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] + 5, 'white')
                     else:
                         display_text('Вы находитесь здесь', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] + 5, 'white')
-
-            pygame.draw.circle(surface, '#466971', (480, 630), 25)
-            pygame.draw.circle(surface, '#F3E176', (990, 260), 15)
-            pygame.draw.circle(surface, '#544DAC', (550, 320), 25)
-            pygame.draw.circle(surface, '#EB6E3D', (1300, 220), 15)
-            pygame.draw.circle(surface, '#585DB9', (1020, 600), 20)
 
         elif interface_mode == 'tsting':
             text_plate(surface, images, 30, 50, 320, 620, '#03193F', '#8ED7FF', alpha, noise)

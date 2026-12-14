@@ -37,16 +37,17 @@ images = {
     'left_flier_light': pygame.image.load("images/ui/left_flier_light.png").convert_alpha(),
     'right_flier': pygame.image.load("images/ui/right_flier.png").convert_alpha(),
     'right_flier_light': pygame.image.load("images/ui/right_flier_light.png").convert_alpha(),
+    'planet_shade': pygame.image.load("images/ui/planet_shade.png").convert_alpha(),
     'window_1': pygame.image.load("images/bg/window_1.png").convert_alpha(),
-    'planet_green_bg': pygame.image.load("images/bg/planet_green_bg.png").convert_alpha(),
-    'planet_desert_bg': pygame.image.load("images/bg/planet_desert_bg.png").convert_alpha(),
-    'planet_ice_bg': pygame.image.load("images/bg/planet_ice_bg.png").convert_alpha(),
-    'planet_industrial_bg': pygame.image.load("images/bg/planet_industrial_bg.png").convert_alpha(),
-    'planet_jungle_bg': pygame.image.load("images/bg/planet_jungle_bg.png").convert_alpha(),
-    'planet_acid_bg': pygame.image.load("images/bg/planet_acid_bg.png").convert_alpha(),
-    'planet_primordial_bg': pygame.image.load("images/bg/planet_primordial_bg.png").convert_alpha(),
-    'planet_volcano_bg': pygame.image.load("images/bg/planet_volcano_bg.png").convert_alpha(),
-    'planet_gas_bg': pygame.image.load("images/bg/planet_gas_bg.png").convert_alpha(),
+    'Иден': pygame.image.load("images/bg/planet_green_bg.png").convert_alpha(),
+    'Саламанка': pygame.image.load("images/bg/planet_desert_bg.png").convert_alpha(),
+    'Гадес II': pygame.image.load("images/bg/planet_ice_bg.png").convert_alpha(),
+    'Капри VI': pygame.image.load("images/bg/planet_industrial_bg.png").convert_alpha(),
+    'Хараппа': pygame.image.load("images/bg/planet_jungle_bg.png").convert_alpha(),
+    'Иштар III': pygame.image.load("images/bg/planet_acid_bg.png").convert_alpha(),
+    'Колыбель': pygame.image.load("images/bg/planet_primordial_bg.png").convert_alpha(),
+    'Огун V': pygame.image.load("images/bg/planet_volcano_bg.png").convert_alpha(),
+    'Кронос I': pygame.image.load("images/bg/planet_gas_bg.png").convert_alpha(),
 }
 
 game_state = {
@@ -112,24 +113,7 @@ while True:
     noise = int(counter/10)
 
     # Фон
-    if game_state['current_planet'] == 'Иден':
-        surface.blit(images['planet_green_bg'], (0, 0))
-    elif game_state['current_planet'] == 'Саламанка':
-        surface.blit(images['planet_desert_bg'], (0, 0))
-    elif game_state['current_planet'] == 'Гадес II':
-        surface.blit(images['planet_ice_bg'], (0, 0))
-    elif game_state['current_planet'] == 'Капри VI':
-        surface.blit(images['planet_industrial_bg'], (0, 0))
-    elif game_state['current_planet'] == 'Хараппа':
-        surface.blit(images['planet_jungle_bg'], (0, 0))
-    elif game_state['current_planet'] == 'Иштар III':
-        surface.blit(images['planet_acid_bg'], (0, 0))
-    elif game_state['current_planet'] == 'Колыбель':
-        surface.blit(images['planet_primordial_bg'], (0, 0))
-    elif game_state['current_planet'] == 'Огун V':
-        surface.blit(images['planet_volcano_bg'], (0, 0))
-    elif game_state['current_planet'] == 'Кронос I':
-        surface.blit(images['planet_gas_bg'], (0, 0))
+    surface.blit(images[game_state['current_planet']], (0, 0))
 
     # Флаеры
     for lf in left_fliers:
@@ -163,7 +147,7 @@ while True:
                 right_fliers[rf][3] = random.randint(0,120)
                 right_fliers[rf][0] = - 25
 
-    # # Графическое окно
+    # Окно выбора планеты
     text_plate(surface, images, 1480, 20, 320, 50, '#03193F', '#8ED7FF', alpha, noise)
     display_text('Планета ' + game_state['current_planet'], 400, surface, fonts['text_30'], 230, 1552, 32, 'black')
     display_text('Планета ' + game_state['current_planet'], 400, surface, fonts['text_30'], 230, 1550, 30, 'white')
