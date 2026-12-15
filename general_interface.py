@@ -1,4 +1,5 @@
 import ctypes
+import math
 import os
 import random
 import sys
@@ -6,12 +7,12 @@ import sys
 import pygame
 
 from functions_interface import interface_display
-from functions_general import controls, display_text, text_plate, shifter, create_button
+from functions_general import controls, display_text, text_plate, shifter, create_button, signed_angle_deg
 from functions_generators import person_generator, person_data, person_ava
 from genes_database import genes_database
 
 
-def general_interface(surface, screen, game_state, images, fonts, persons_database, planet_database):
+def general_interface(surface, screen, game_state, game_settings, images, fonts, sounds, persons_database, planet_database, houses_database):
 
     # Инициализация
     clock = pygame.time.Clock()
@@ -34,15 +35,15 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
     person_list_max = len(persons_database) - 1
     person_list_min = 0
 
-    iden_hbox = pygame.Rect(1180, 380, 40, 40)
-    salm_hbox = pygame.Rect(600, 530, 40, 40)
-    hades_hbox = pygame.Rect(680, 700, 40, 40)
-    capri_hbox = pygame.Rect(1360, 670, 40, 40)
-    harappa_hbox = pygame.Rect(460, 620, 40, 40)
-    istar_hbox = pygame.Rect(970, 250, 40, 40)
-    cradle_hbox = pygame.Rect(530, 300, 40, 40)
-    ogun_hbox = pygame.Rect(1280, 200, 40, 40)
-    kronos_hbox = pygame.Rect(1000, 580, 40, 40)
+    iden_hbox = pygame.Rect(1180 / game_settings['scr_mult'], 380 / game_settings['scr_mult'], 40 / game_settings['scr_mult'], 40 / game_settings['scr_mult'])
+    salm_hbox = pygame.Rect(600 / game_settings['scr_mult'], 530 / game_settings['scr_mult'], 40 / game_settings['scr_mult'], 40 / game_settings['scr_mult'])
+    hades_hbox = pygame.Rect(680 / game_settings['scr_mult'], 700 / game_settings['scr_mult'], 40 / game_settings['scr_mult'], 40 / game_settings['scr_mult'])
+    capri_hbox = pygame.Rect(1360 / game_settings['scr_mult'], 670 / game_settings['scr_mult'], 40 / game_settings['scr_mult'], 40 / game_settings['scr_mult'])
+    harappa_hbox = pygame.Rect(460 / game_settings['scr_mult'], 620 / game_settings['scr_mult'], 40 / game_settings['scr_mult'], 40 / game_settings['scr_mult'])
+    istar_hbox = pygame.Rect(970 / game_settings['scr_mult'], 250 / game_settings['scr_mult'], 40 / game_settings['scr_mult'], 40 / game_settings['scr_mult'])
+    cradle_hbox = pygame.Rect(530 / game_settings['scr_mult'], 300 / game_settings['scr_mult'], 40 / game_settings['scr_mult'], 40 / game_settings['scr_mult'])
+    ogun_hbox = pygame.Rect(1280 / game_settings['scr_mult'], 200 / game_settings['scr_mult'], 40 / game_settings['scr_mult'], 40 / game_settings['scr_mult'])
+    kronos_hbox = pygame.Rect(1000 / game_settings['scr_mult'], 580 / game_settings['scr_mult'], 40 / game_settings['scr_mult'], 40 / game_settings['scr_mult'])
     planets = {
         'Иден': [[], (1180, 380), 1185, 425, 'Планета Иден (Дом Ариано)', iden_hbox, 0, 'eden'],
         'Саламанка': [[], (600, 530), 580, 555, 'Планета Саламанка (Дом Хризолит)', salm_hbox, 0, 'salam'],
@@ -80,7 +81,7 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
 
         clock.tick(60)
         fps = int(clock.get_fps())
-        control_click, mouse_wheel, persons_database, game_state, planet_database, ava, break_ = controls(persons_database, game_state, planet_database, ava)
+        control_click, mouse_wheel, game_state, game_settings, persons_database, planet_database, houses_database, ava, break_ = controls(game_state, game_settings, persons_database, planet_database, houses_database, ava)
         helper_screen = pygame.Surface((1920, 1080), pygame.SRCALPHA)
         counter += 1
         if counter > 59:
@@ -170,11 +171,32 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
             scaled = pygame.transform.scale(marker_surf, (count, 40))
             text_plate(surface, images, 230, 50, 1400, 800, '#161616', '#8ED7FF', alpha, noise)
             for p in planets:
+                # Вращающаяся планета
                 surface.blit(planets[p][0][planets[p][6]], planets[p][1])
-                surface.blit(images['planet_shade'], planets[p][1])
+                # Тень, следящая за курсором
+                center_pos = (planets[p][1][0] + 20, planets[p][1][1] + 20)
+                center_pos_hbox = (center_pos[0] / game_settings['scr_mult'], center_pos[1] / game_settings['scr_mult'])
+                p1 = (pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1])
+                deg = int(signed_angle_deg(center_pos_hbox, p1, center_pos_hbox, (center_pos_hbox[0], center_pos_hbox[1] + 20)))
+                dist = math.dist(p1, center_pos_hbox)
+                if dist > 40:
+                    if dist > 160:
+                        shade_pic = images['planet_shade2']
+                    elif dist > 120:
+                        shade_pic = images['planet_shade4']
+                    elif dist > 80:
+                        shade_pic = images['planet_shade']
+                    else:
+                        shade_pic = images['planet_shade3']
+                    rotated_shadow = pygame.transform.rotate(shade_pic, deg)
+                    new_shadow = rotated_shadow.get_rect(center=center_pos)
+                    surface.blit(rotated_shadow, new_shadow.topleft)
+                # Имя планеты
                 display_text(p, 70, surface, fonts['text_20'], 20, planets[p][2], planets[p][3], 'white')
+                # Маркер присутствия
                 if game_state['current_planet'] == p:
                     surface.blit(scaled, (planets[p][1][0] + 20 - int(count/2), planets[p][1][1] - 45))
+                # Всплывающий тултип
                 if planets[p][5].collidepoint(pygame.mouse.get_pos()):
                     helper_screen.blit(helper_plate, (pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1] - 40))
                     display_text(planets[p][4], 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] - 30, 'white')
@@ -182,7 +204,6 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
                         display_text('ОТПРАВИТЬСЯ', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] + 5, 'white')
                     else:
                         display_text('Вы находитесь здесь', 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] + 5, 'white')
-
         elif interface_mode == 'tsting':
             text_plate(surface, images, 30, 50, 320, 620, '#03193F', '#8ED7FF', alpha, noise)
             if ava != '':
@@ -196,13 +217,13 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
 
         # Кнопка
 
-        interface_mode = create_button('Школа', interface_mode, 'school', 150, 975, 250, 120, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-        interface_mode = create_button('Планета', interface_mode, 'cplanet', 405, 975, 250, 120, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-        interface_mode = create_button('Империя', interface_mode, 'empire', 660, 975, 250, 120, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-        interface_mode = create_button('База данных', interface_mode, 'datbas', 915, 975, 250, 120, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-        interface_mode = create_button('Тестирование', interface_mode, 'tsting', 1170, 975, 250, 120, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+        interface_mode = create_button('Школа', interface_mode, 'school', game_settings['scr_mult'], 150, 975, 250, 120, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+        interface_mode = create_button('Планета', interface_mode, 'cplanet', game_settings['scr_mult'], 405, 975, 250, 120, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+        interface_mode = create_button('Империя', interface_mode, 'empire', game_settings['scr_mult'], 660, 975, 250, 120, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+        interface_mode = create_button('База данных', interface_mode, 'datbas', game_settings['scr_mult'], 915, 975, 250, 120, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+        interface_mode = create_button('Тестирование', interface_mode, 'tsting', game_settings['scr_mult'], 1170, 975, 250, 120, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
 
-        action_mode = create_button('ЗАВЕРШИТЬ ХОД', action_mode, 'endtrn', 1620, 975, 250, 120, fonts['text_30'], surface, control_click, color='#03193F', color_line='gold', alpha=150)
+        action_mode = create_button('ЗАВЕРШИТЬ ХОД', action_mode, 'endtrn', game_settings['scr_mult'], 1620, 975, 250, 120, fonts['text_30'], surface, control_click, color='#03193F', color_line='gold', alpha=150)
 
         if interface_mode[:6] == 'empire':
             for p in planets:
@@ -213,15 +234,15 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
                         break_ = True
 
         elif interface_mode[:6] == 'tsting':
-            local_mode = create_button('Генетика', local_mode, 'genetics', 355, 50, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-            local_mode = create_button('Качества', local_mode, 'traits', 355, 115, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-            local_mode = create_button('Знания', local_mode, 'knowledge', 355, 180, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-            local_mode = create_button('Импланты', local_mode, 'implants', 355, 245, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-            local_mode = create_button('Отношения', local_mode, 'relations', 355, 310, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+            local_mode = create_button('Генетика', local_mode, 'genetics',  game_settings['scr_mult'],355, 50, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+            local_mode = create_button('Качества', local_mode, 'traits',  game_settings['scr_mult'],355, 115, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+            local_mode = create_button('Знания', local_mode, 'knowledge',  game_settings['scr_mult'],355, 180, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+            local_mode = create_button('Импланты', local_mode, 'implants',  game_settings['scr_mult'],355, 245, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+            local_mode = create_button('Отношения', local_mode, 'relations',  game_settings['scr_mult'],355, 310, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
 
-            show_mode = create_button('Костюм', show_mode, 'off', 355, 610, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+            show_mode = create_button('Костюм', show_mode, 'off',  game_settings['scr_mult'],355, 610, 180, 60, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
 
-        interface_display(local_mode, fonts, surface, images, noise, counter, person_list, genes_database, persons_database, game_state)
+        interface_display(local_mode, fonts, surface, images, sounds, noise, counter, person_list, genes_database, persons_database, houses_database, game_state, game_settings)
 
         if action_mode == 'endtrn':
             game_state['current_turn'] += 1
@@ -234,12 +255,15 @@ def general_interface(surface, screen, game_state, images, fonts, persons_databa
 
         surface.blit(helper_screen, (0, 0))
         surface.blit(fonts['text_20'].render('FPS:' + str(fps), True, 'white'), (10, 1050))
-        screen.blit(surface, (0, 0))
+
+        surface_res = pygame.Surface((1920 / game_settings['scr_mult'], 1080 / game_settings['scr_mult']))
+        pygame.transform.smoothscale(surface, (1920 / game_settings['scr_mult'], 1080 / game_settings['scr_mult']), dest_surface=surface_res)
+        screen.blit(surface_res, (0, 0))
         pygame.display.flip()
 
         if break_:
             break
 
-    return persons_database, game_state, planet_database
+    return game_state, game_settings, persons_database, planet_database, houses_database
 
 

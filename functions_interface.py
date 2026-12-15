@@ -6,11 +6,9 @@ from functions_general import text_plate, display_text
 from knowledge_database import knowledge_database, knowledge_caste_allowance
 
 
-def interface_display(interface_mode, fonts, surface, images, noise, counter, person_list, genes_database, persons_database, game_state):
+def interface_display(interface_mode, fonts, surface, images, sounds, noise, counter, person_list, genes_database, persons_database, houses_database, game_state, game_settings):
 
     helper_screen = pygame.Surface((1920, 1080), pygame.SRCALPHA)
-
-    print(interface_mode)
 
     if interface_mode == 'genetics':
         color_palette = [
@@ -61,7 +59,7 @@ def interface_display(interface_mode, fonts, surface, images, noise, counter, pe
                         surface.blit(plate, (751, cell_h - 9))
                         display_text('[' + g[:4] + ']', 300, surface, fonts['text_30'], 30, 770, cell_h, 'white')
                         # Всплывающая подсказка
-                        if pygame.Rect(751, cell_h - 9, 98, 48).collidepoint(pygame.mouse.get_pos()):
+                        if pygame.Rect(751 / game_settings['scr_mult'], (cell_h - 9) / game_settings['scr_mult'], 98 / game_settings['scr_mult'], 48 / game_settings['scr_mult']).collidepoint(pygame.mouse.get_pos()):
                             helper_screen.blit(helper_plate, (pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1] - 40))
                             display_text(genes_database[g[:4]]['name'], 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] - 30, 'white')
 
@@ -82,7 +80,7 @@ def interface_display(interface_mode, fonts, surface, images, noise, counter, pe
                         surface.blit(plate, (851, cell_h - 9))
                         display_text('[' + g2[:4] + ']', 300, surface, fonts['text_30'], 30, 870, cell_h, 'white')
                         # Всплывающая подсказка
-                        if pygame.Rect(851, cell_h - 9, 98, 48).collidepoint(pygame.mouse.get_pos()):
+                        if pygame.Rect(851 / game_settings['scr_mult'], (cell_h - 9) / game_settings['scr_mult'], 98 / game_settings['scr_mult'], 48 / game_settings['scr_mult']).collidepoint(pygame.mouse.get_pos()):
                             helper_screen.blit(helper_plate, (pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1] - 40))
                             display_text(genes_database[g2[:4]]['name'], 300, helper_screen, fonts['text_20'], 20, pygame.mouse.get_pos()[0] + 20, pygame.mouse.get_pos()[1] - 30, 'white')
 

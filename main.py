@@ -6,22 +6,48 @@ import sys
 import pygame
 
 from functions_interface import interface_display
-from functions_general import controls, display_text, text_plate, shifter, create_button, load_game_state
+from functions_general import controls, display_text, text_plate, shifter, create_button, load_game_state, read_ini
 from functions_generators import person_generator, person_data, person_ava
 from general_interface import general_interface
 from genes_database import genes_database
 from new_game import new_game
 from persons_database import persons_database
 from planet_database import planet_database
+from houses_database import houses_database
 
 # Инициализация загружаемых настроек
 user32 = ctypes.windll.user32
 user32.SetProcessDPIAware()
-scr_res_x = 1920
+scr_res_x = user32.GetSystemMetrics(0)
+if scr_res_x == 1920:
+    scr_mult = 1
+elif scr_res_x == 1600:
+    scr_mult = 1.2
+else:
+    scr_mult = 1.5
+
+game_settings = {
+    'scr_res_x': scr_res_x,
+    'scr_mult': scr_mult,
+    'cheats_enabled': False,
+    'music_vol': 10,
+    'sound_vol': 10,
+}
+
+# Получаем настройки из файла
+game_settings = read_ini(game_settings)
+if game_settings['scr_res_x'] == 1920:
+    game_settings['scr_mult'] = 1
+elif game_settings['scr_res_x'] == 1600:
+    game_settings['scr_mult'] = 1.2
+else:
+    game_settings['scr_mult'] = 1.5
+scr_mult = game_settings['scr_mult']
 
 pygame.init()
-screen = pygame.display.set_mode((1920, 1080))
+screen = pygame.display.set_mode((1920 / game_settings['scr_mult'], 1080 / game_settings['scr_mult']))
 surface = pygame.Surface((1920, 1080))
+pygame.display.set_caption("The School")
 clock = pygame.time.Clock()
 
 fonts = {
@@ -38,6 +64,9 @@ images = {
     'right_flier': pygame.image.load("images/ui/right_flier.png").convert_alpha(),
     'right_flier_light': pygame.image.load("images/ui/right_flier_light.png").convert_alpha(),
     'planet_shade': pygame.image.load("images/ui/planet_shade.png").convert_alpha(),
+    'planet_shade2': pygame.image.load("images/ui/planet_shade2.png").convert_alpha(),
+    'planet_shade3': pygame.image.load("images/ui/planet_shade3.png").convert_alpha(),
+    'planet_shade4': pygame.image.load("images/ui/planet_shade4.png").convert_alpha(),
     'window_1': pygame.image.load("images/bg/window_1.png").convert_alpha(),
     'Иден': pygame.image.load("images/bg/planet_green_bg.png").convert_alpha(),
     'Саламанка': pygame.image.load("images/bg/planet_desert_bg.png").convert_alpha(),
@@ -49,6 +78,8 @@ images = {
     'Огун V': pygame.image.load("images/bg/planet_volcano_bg.png").convert_alpha(),
     'Кронос I': pygame.image.load("images/bg/planet_gas_bg.png").convert_alpha(),
 }
+
+sounds = {}
 
 game_state = {
     'current_version': 'v.0.0.2 13.12.2026',
@@ -102,7 +133,7 @@ while True:
 
     clock.tick(60)
     fps = int(clock.get_fps())
-    control_click, mouse_wheel, persons_database, game_state, planet_database, ava, break_ = controls(persons_database, game_state, planet_database, ava)
+    control_click, mouse_wheel, game_state, game_settings, persons_database, planet_database, houses_database, ava, break_ = controls(game_state, game_settings, persons_database, planet_database, houses_database, ava)
     counter += 1
     if counter > 60:
         counter = 0
@@ -153,19 +184,19 @@ while True:
     display_text('Планета ' + game_state['current_planet'], 400, surface, fonts['text_30'], 230, 1550, 30, 'white')
 
     # Кнопка
-    game_state['current_mode'] = create_button('Сменить планету', game_state['current_mode'], 'new_planet', 1480, 75, 320, 40, fonts['text_30'], surface, control_click, color='#808080', color_line='#8ED7FF', alpha=150)
-    game_state['current_mode'] = create_button('Новая игра', game_state['current_mode'], 'new_game', 1300, 350, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-    game_state['current_mode'] = create_button('Продолжить', game_state['current_mode'], 'quick_load', 1300, 395, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-    game_state['current_mode'] = create_button('Загрузить', game_state['current_mode'], 'save_load', 1300, 440, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-    game_state['current_mode'] = create_button('Настройки', game_state['current_mode'], 'setting', 1300, 485, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-    game_state['current_mode'] = create_button('Справка', game_state['current_mode'], 'help', 1300, 530, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
-    game_state['current_mode'] = create_button('Выход', game_state['current_mode'], 'quit', 1300, 575, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Сменить планету', game_state['current_mode'], 'new_planet', game_settings['scr_mult'], 1480, 75, 320, 40, fonts['text_30'], surface, control_click, color='#808080', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Новая игра', game_state['current_mode'], 'new_game', game_settings['scr_mult'], 1300, 350, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Продолжить', game_state['current_mode'], 'quick_load', game_settings['scr_mult'], 1300, 395, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Загрузить', game_state['current_mode'], 'save_load', game_settings['scr_mult'], 1300, 440, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Настройки', game_state['current_mode'], 'setting', game_settings['scr_mult'], 1300, 485, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Справка', game_state['current_mode'], 'help',  game_settings['scr_mult'],1300, 530, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
+    game_state['current_mode'] = create_button('Выход', game_state['current_mode'], 'quit',  game_settings['scr_mult'],1300, 575, 420, 40, fonts['text_30'], surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150)
 
     # Действия
     if game_state['current_mode'] == 'new_game':
-        persons_database, game_state, planet_database = new_game(persons_database, game_state, planet_database)
+        game_state, game_settings, persons_database, planet_database, houses_database = new_game(game_state, game_settings, persons_database, planet_database, houses_database)
     elif game_state['current_mode'] == 'general_interface':
-        persons_database, game_state, planet_database = general_interface(surface, screen, game_state, images, fonts, persons_database, planet_database)
+        game_state, game_settings, persons_database, planet_database, houses_database = general_interface(surface, screen, game_state, game_settings, images, fonts, sounds, persons_database, planet_database, houses_database)
     elif game_state['current_mode'] == 'quick_load':
         if os.path.isfile('savegame/quicksave.sav'):
             del persons_database
@@ -205,5 +236,8 @@ while True:
         display_text(game_state['error_text'], 400, surface, fonts['text_20'], 20, 780, 500, 'white')
 
     surface.blit(fonts['text_20'].render('FPS:' + str(fps), True, 'white'), (10, 1050))
-    screen.blit(surface, (0, 0))
+
+    surface_res = pygame.Surface((1920 / game_settings['scr_mult'], 1080 / game_settings['scr_mult']))
+    pygame.transform.smoothscale(surface, (1920 / game_settings['scr_mult'], 1080 / game_settings['scr_mult']), dest_surface=surface_res)
+    screen.blit(surface_res, (0, 0))
     pygame.display.flip()

@@ -1,3 +1,4 @@
+import math
 import os
 import pickle
 import random
@@ -6,7 +7,7 @@ import pygame
 from pygame.locals import MOUSEWHEEL
 
 
-def controls(persons_database, game_state, planet_database, ava):
+def controls(game_state, game_settings, persons_database, planet_database, houses_database, ava):
     pressed = pygame.key.get_pressed()
     control_click = pygame.mouse.get_pressed()[0]
     mouse_wheel = 0
@@ -22,7 +23,7 @@ def controls(persons_database, game_state, planet_database, ava):
         elif event.type == MOUSEWHEEL:
             mouse_wheel = event.y
         elif pressed[pygame.K_F5]:
-            save_game_state(persons_database, game_state, planet_database, 'savegame/quicksave.sav')
+            save_game_state(game_state, persons_database, planet_database, houses_database,  'savegame/quicksave.sav')
             game_state['error_text'] = 'Игра сохранена'
             game_state['error_counter'] = 240
         elif pressed[pygame.K_F8]:
@@ -30,16 +31,16 @@ def controls(persons_database, game_state, planet_database, ava):
                 del persons_database
                 del game_state
                 del planet_database
-                persons_database, game_state, planet_database = load_game_state('savegame/quicksave.sav')
+                game_state, persons_database, planet_database, houses_database = load_game_state('savegame/quicksave.sav')
                 game_state['error_text'] = 'Игра загружена'
                 game_state['error_counter'] = 240
                 ava = ''
                 break_ = True
-    return control_click, mouse_wheel, persons_database, game_state, planet_database, ava, break_
+    return control_click, mouse_wheel, game_state, game_settings, persons_database, planet_database, houses_database, ava, break_
 
 
-def save_game_state(persons_database, game_state, planet_database, file_name):
-    game_save = [persons_database, game_state, planet_database]
+def save_game_state(game_state, persons_database, planet_database, houses_database, file_name):
+    game_save = [game_state, persons_database, planet_database, houses_database]
     try:
         with open(file_name, 'wb') as file:
             pickle.dump(game_save, file)
@@ -51,29 +52,63 @@ def load_game_state(file_name):
     try:
         with open(file_name, 'rb') as file:
             game_save = pickle.load(file)
-            persons_database = game_save[0]
-            game_state = game_save[1]
+            game_state = game_save[0]
+            persons_database = game_save[1]
             planet_database = game_save[2]
-            return persons_database, game_state, planet_database
+            houses_database = game_save[3]
+            return game_state, persons_database, planet_database, houses_database
     except (IOError, pickle.UnpicklingError):
         print("Error: Unable to load game state.")
 
 
+def read_ini(game_settings):
+    try:
+        with open('settings.ini', 'r', encoding='utf-8') as file:
+            settings = (file.read())
+            game_settings['scr_res_x'] = int(settings[(settings.find('resolution: ') + 12):16])
+            cheats_track = settings.find('cheats_enabled: ')
+            cheats = str(settings[cheats_track + 16:cheats_track + 20])
+            if cheats == 'True':
+                game_settings['cheats_enabled'] = True
+            else:
+                game_settings['cheats_enabled'] = False
+            music_track = settings.find('music_volume: ')
+            music_ = str(settings[music_track + 14:music_track + 16])
+            if music_[1] == '/':
+                music_ = music_[0]
+            game_settings['music_vol'] = int(music_)
+            sound_track = settings.find('sound_volume: ')
+            sound_ = str(settings[sound_track + 14:sound_track + 16])
+            if sound_[1] == '/':
+                sound_ = sound_[0]
+            game_settings['sound_vol'] = int(sound_)
+    except FileNotFoundError:
+        file = open('settings.ini', 'w')
+        file.write('resolution: ')
+        file.write(str(game_settings['scr_res_x']))
+        file.write('\n')
+        file.write('cheats_enabled: ')
+        file.write(str(game_settings['cheats_enabled']))
+        file.write('\n')
+        file.write('music_volume: ')
+        file.write(str(game_settings['music_vol']))
+        file.write('\n')
+        file.write('sound_volume: ')
+        file.write(str(game_settings['sound_vol']))
+        file.write('\n')
+        file.close()
+    return game_settings
+
+
 def text_plate(surface, images, x, y, width, height, color='#E0CFB1', color_line='#9B764D', alpha=150, noise=0):
     plate = pygame.Surface((width, height))
-    # plate_border = pygame.Surface((width - 6, height - 6))
-    # plate_useful = pygame.Surface((width - 10, height - 10))
     plate_header = pygame.Surface((width - 40, 10))
     plate_line = pygame.Surface((width - 40, 2))
     plate_noise = pygame.Surface((width - 10, 2))
     plate.fill(color)
-    # plate_border.fill(color_line)
-    # plate_useful.fill(color)
     plate_header.fill(color)
     plate_line.fill(color_line)
     plate_noise.fill('black')
-    # plate.blit(plate_border, (3, 3))
-    # plate.blit(plate_useful, (5, 5))
     plate.set_alpha(alpha)
     plate_noise.set_alpha(alpha - 50)
     surface.blit(plate, (x, y))
@@ -129,14 +164,12 @@ def shifter(y, y_tgt, incr):
     return y
 
 
-def create_button(button_text, mode, value, x, y, width, height, text_font, surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150):
+def create_button(button_text, mode, value, scr_mult, x, y, width, height, text_font, surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150):
     button = pygame.Surface((width, height))
     button_inside = pygame.Surface((width - 4, height - 4))
     button.set_alpha(alpha)
     button_inside.set_alpha(alpha)
-    button_hbox = pygame.Rect(x, y, width, height)
-    # button_hbox.width = button_hbox.width / scr_mult
-    # button_hbox.height = button_hbox.height / scr_mult
+    button_hbox = pygame.Rect(x / scr_mult, y / scr_mult, width / scr_mult, height / scr_mult)
 
     if control_click and button_hbox.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0] is False:
         if mode != value:
@@ -182,4 +215,17 @@ def create_button(button_text, mode, value, x, y, width, height, text_font, surf
             surface.blit(text_font.render(button_text, True, 'black'), (x + txt_shift, y + vert_shift + 2))
 
     return mode
+
+
+def signed_angle_deg(p1, p2, p3, p4):
+    dx1, dy1 = p2[0] - p1[0], p2[1] - p1[1]
+    dx2, dy2 = p4[0] - p3[0], p4[1] - p3[1]
+
+    deg = math.degrees(math.atan2(dy2, dx2) - math.atan2(dy1, dx1))
+    # Нормализуем в [-180, 180]
+    deg = (deg + 180) % 360 - 90
+    # if deg < 0:
+    #     deg += 360
+    return deg
+
 

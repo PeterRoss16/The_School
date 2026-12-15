@@ -3,7 +3,7 @@ import random
 from functions_generators import person_generator
 
 
-def new_game(persons_database, game_state, planet_database):
+def new_game(game_state, game_settings, persons_database, planet_database, houses_database):
 
     persons_database = person_generator(persons_database, 'Иден', 0, 0, 0, 1)
     for p in range(100):
@@ -19,5 +19,5 @@ def new_game(persons_database, game_state, planet_database):
 
     game_state['current_mode'] = 'general_interface'
 
-    return persons_database, game_state, planet_database
+    return game_state, game_settings, persons_database, planet_database, houses_database
 
