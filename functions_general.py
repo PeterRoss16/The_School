@@ -7,7 +7,7 @@ import pygame
 from pygame.locals import MOUSEWHEEL
 
 
-def controls(game_state, game_settings, persons_database, planet_database, houses_database, ava):
+def controls(game_state, game_settings, persons_database, planet_database, houses_database, ava, interface_mode, local_mode):
     pressed = pygame.key.get_pressed()
     control_click = pygame.mouse.get_pressed()[0]
     mouse_wheel = 0
@@ -17,12 +17,15 @@ def controls(game_state, game_settings, persons_database, planet_database, house
         if event.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
-        elif pressed[pygame.K_ESCAPE]:
-            pygame.quit()
-            sys.exit()
+        elif pressed[pygame.K_ESCAPE] and game_state['esc_timer'] == 0:
+            game_state['esc_timer'] = 3
+            if local_mode != '':
+                local_mode = ''
+            elif interface_mode != '':
+                interface_mode = ''
         elif event.type == MOUSEWHEEL:
             mouse_wheel = event.y
-        elif pressed[pygame.K_F5]:
+        elif pressed[pygame.K_F5] and game_state['current_mode'] != 'main_menu':
             save_game_state(game_state, persons_database, planet_database, houses_database,  'savegame/quicksave.sav')
             game_state['error_text'] = 'Игра сохранена'
             game_state['error_counter'] = 240
@@ -36,7 +39,7 @@ def controls(game_state, game_settings, persons_database, planet_database, house
                 game_state['error_counter'] = 240
                 ava = ''
                 break_ = True
-    return control_click, mouse_wheel, game_state, game_settings, persons_database, planet_database, houses_database, ava, break_
+    return control_click, mouse_wheel, game_state, game_settings, persons_database, planet_database, houses_database, ava, break_, interface_mode, local_mode
 
 
 def save_game_state(game_state, persons_database, planet_database, houses_database, file_name):
@@ -143,11 +146,11 @@ def display_text(input_text, width, surface, text_font, font_size, x, y, color, 
         if centered:
             # rect = txt_surface.get_rect()
             # txt_shift = int(width - (rect.width/2))
-            txt_shift = int((width - (text_font.size(t)[0])/2))
+            txt_shift = int((width - text_font.size(t)[0])/2)
         else:
             txt_shift = 0
-        surface.blit(text_font.render(t, True, 'black'), (x - txt_shift, (y + i * font_size)))
-        surface.blit(text_font.render(t, True, color), (x - txt_shift, (y + i * font_size)))
+        surface.blit(text_font.render(t, True, 'black'), (x + txt_shift, (y + i * font_size)))
+        surface.blit(text_font.render(t, True, color), (x + txt_shift, (y + i * font_size)))
         i += 1
     return upper
 
@@ -164,7 +167,7 @@ def shifter(y, y_tgt, incr):
     return y
 
 
-def create_button(button_text, mode, value, scr_mult, x, y, width, height, text_font, surface, control_click, color='#03193F', color_line='#8ED7FF', alpha=150):
+def create_button(button_text, mode, value, scr_mult, x, y, width, height, text_font, surface, control_click, sounds, channel_1, color='#03193F', color_line='#8ED7FF', alpha=150):
     button = pygame.Surface((width, height))
     button_inside = pygame.Surface((width - 4, height - 4))
     button.set_alpha(alpha)
@@ -172,12 +175,15 @@ def create_button(button_text, mode, value, scr_mult, x, y, width, height, text_
     button_hbox = pygame.Rect(x / scr_mult, y / scr_mult, width / scr_mult, height / scr_mult)
 
     if control_click and button_hbox.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0] is False:
+        channel_1.play(sounds['click_sound'])
         if mode != value:
             mode = value
         else:
             mode = ''
 
+    # Если режим кнопки не активен
     if mode != value:
+        # Кнопка нажата
         if button_hbox.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             button.fill(color)
             button_inside.fill('grey')
@@ -186,6 +192,7 @@ def create_button(button_text, mode, value, scr_mult, x, y, width, height, text_
             txt_shift = int((width - text_font.size(button_text)[0])/2)
             vert_shift = int((height - text_font.size(button_text)[1])/2)
             surface.blit(text_font.render(button_text, True, 'black'), (x + txt_shift, y + vert_shift + 2))
+        # кнопка не нажата
         else:
             button.fill(color_line)
             button_inside.fill(color)
@@ -195,7 +202,9 @@ def create_button(button_text, mode, value, scr_mult, x, y, width, height, text_
             vert_shift = int((height - text_font.size(button_text)[1])/2)
             surface.blit(text_font.render(button_text, True, 'black'), (x + 1 + txt_shift, y + 1 + vert_shift))
             surface.blit(text_font.render(button_text, True, color_line), (x + txt_shift, y + vert_shift))
+    # Если режим кнопки активен
     else:
+        # Кнопка нажата
         if button_hbox.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             button.fill(color_line)
             button_inside.fill(color)
@@ -205,6 +214,7 @@ def create_button(button_text, mode, value, scr_mult, x, y, width, height, text_
             vert_shift = int((height - text_font.size(button_text)[1])/2)
             surface.blit(text_font.render(button_text, True, 'black'), (x + 1 + txt_shift, y + 1 + vert_shift))
             surface.blit(text_font.render(button_text, True, color_line), (x + txt_shift, y + vert_shift))
+        # Кнопка не нажата
         else:
             button.fill(color)
             button_inside.fill('grey')
