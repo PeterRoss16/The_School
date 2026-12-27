@@ -84,7 +84,7 @@ sounds = {
 }
 
 game_state = {
-    'current_version': 'v.0.0.3 21.12.2026',
+    'current_version': 'v.0.0.4 27.12.2026',
     'keep_music': True,
     'esc_timer': 0,
     'current_mode': 'main_menu',

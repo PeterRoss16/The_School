@@ -222,6 +222,14 @@ def saveload_screen(surface, game_settings, game_state, main_menu, sounds, image
                 game_state['error_text'] = 'Игра загружена'
                 game_state['error_counter'] = 240
                 interface_mode = ''
+        elif action == 'delete':
+            try:
+                os.remove('savegame/' + filename)
+                game_state['error_text'] = 'Сохранение удалено'
+                game_state['error_counter'] = 240
+                files_located = []
+            except FileNotFoundError:
+                pass
 
     return game_settings, game_state, break_, interface_mode, files_located, sorted_files, persons_database, planet_database, houses_database
 
